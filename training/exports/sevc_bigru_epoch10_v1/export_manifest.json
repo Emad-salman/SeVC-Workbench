@@ -1,0 +1,124 @@
+{
+  "status": "EXPORT_PASS",
+  "created_utc": "2026-11-22T15:30:03.167092+00:00",
+  "checkpoint": "runs/sevc_bigru_full_seed7/best.pt",
+  "checkpoint_sha256": "b7c94816b510e66658414147450732e15c36e4f6c67750f915bb898c0c4992a5",
+  "config_sha256": "76e4569d9add59af434d767d66faf795e5805a69605eca78940013e65787dca2",
+  "train_vocab_sha256": "0485b64c6ff4a9b9e9def116d65c4dd6252e95cad7f5836a33fbc3633faa794b",
+  "final_metrics_sha256": "691be1a8407260176a5104500b50b6330c0712b66545337d81e4b202760cd81f",
+  "epoch": 10,
+  "threshold": 0.65,
+  "decision_rule": "sigmoid(logit) >= threshold",
+  "model_file": "model_weights.json",
+  "model_file_sha256": "8126fd7e86c593c3122aff46b7d73a2a723c753db10ff7614c130a03f665fc9a",
+  "parameter_count": 76977,
+  "layout": "base64 little-endian row-major FP32; native PyTorch GRU row order",
+  "tensors": {
+    "e": {
+      "state_key": "e.weight",
+      "shape": [
+        689,
+        48
+      ],
+      "nbytes": 132288,
+      "sha256": "218ade345f45c4890690ab2bee4798834e2428af3dca530725d7d8d44b686b75"
+    },
+    "wih": {
+      "state_key": "g.weight_ih_l0",
+      "shape": [
+        192,
+        48
+      ],
+      "nbytes": 36864,
+      "sha256": "0aa944c6d5d177907b1e13a71b795dcf2556795548e3f728c7f172eb69c46e39"
+    },
+    "whh": {
+      "state_key": "g.weight_hh_l0",
+      "shape": [
+        192,
+        64
+      ],
+      "nbytes": 49152,
+      "sha256": "dbb46f844a09017187bf029d3e7e9f17fc92a94d71f38b69206cfe004a922d86"
+    },
+    "bih": {
+      "state_key": "g.bias_ih_l0",
+      "shape": [
+        192
+      ],
+      "nbytes": 768,
+      "sha256": "326a25e9bfe8961885f81dfa1063ae757db87d9e1cfb702bce7216931fb4202e"
+    },
+    "bhh": {
+      "state_key": "g.bias_hh_l0",
+      "shape": [
+        192
+      ],
+      "nbytes": 768,
+      "sha256": "3312fef9b8902f8653a55c641cf0d9a86e5ddebb0a79dcf40000f32e3235eb9c"
+    },
+    "wihr": {
+      "state_key": "g.weight_ih_l0_reverse",
+      "shape": [
+        192,
+        48
+      ],
+      "nbytes": 36864,
+      "sha256": "6cb4e4cef0a209b83e2d6d0122065b884a1d60ddd2a3484e73124fb1389c378f"
+    },
+    "whhr": {
+      "state_key": "g.weight_hh_l0_reverse",
+      "shape": [
+        192,
+        64
+      ],
+      "nbytes": 49152,
+      "sha256": "067c3de49f8b5a65fde66397179babe29a14401a1e3cfc2c219358c5b34a0c86"
+    },
+    "bihr": {
+      "state_key": "g.bias_ih_l0_reverse",
+      "shape": [
+        192
+      ],
+      "nbytes": 768,
+      "sha256": "33c98bad2c7ef4f273d64dc6f5075c69a588b9f4faf9c780480f2dafd6af5dde"
+    },
+    "bhhr": {
+      "state_key": "g.bias_hh_l0_reverse",
+      "shape": [
+        192
+      ],
+      "nbytes": 768,
+      "sha256": "c5276bb0d73360d962ddb43e4c38401b1a5139f355b181f67a07a2e79d30754e"
+    },
+    "wo": {
+      "state_key": "o.weight",
+      "shape": [
+        1,
+        128
+      ],
+      "nbytes": 512,
+      "sha256": "1c2fc561193eae2ff2d5afd4b91fddb399c7e1084ecac53368634ca07c397b9b"
+    },
+    "bo": {
+      "state_key": "o.bias",
+      "shape": [
+        1
+      ],
+      "nbytes": 4,
+      "sha256": "9c9a9a3cd94ff1a52d66138e835bee517494cbe3c334417dcbbde01a1c3be0e8"
+    }
+  },
+  "vocab_size": 689,
+  "pad_id": 0,
+  "unk_id": 1,
+  "max_tokens": 200,
+  "exporter_sha256": "37f62903d49bf0db37875a52fcbe4e4acb1da71da6202a8d00b4e8140ecca1f3",
+  "python": "3.12.10",
+  "torch": "2.6.0+cu124",
+  "numpy": "1.26.4",
+  "tensor_round_trip": "byte-identical",
+  "html_modified": false,
+  "browser_parity_checked": false,
+  "test_inference_performed": false
+}

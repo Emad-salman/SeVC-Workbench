@@ -1,0 +1,29 @@
+{
+    "status":  "STAGE4A_DISTRIBUTION_PASS",
+    "verified_utc":  "2026-11-25T23:11:53.6404127Z",
+    "repository":  "github/github-mcp-server",
+    "release_tag":  "v2.3.0",
+    "release_id":  456948961,
+    "release_page":  "https://github.com/github/github-mcp-server/releases/tag/v2.3.0",
+    "immutable_release":  true,
+    "asset_name":  "github-mcp-server_Windows_x86_64.zip",
+    "asset_id":  787713229,
+    "asset_url":  "https://github.com/github/github-mcp-server/releases/download/v2.3.0/github-mcp-server_Windows_x86_64.zip",
+    "asset_bytes":  9844592,
+    "published_zip_sha256":  "15b658171f82622975f9d72037c7ad1ce8a5124cd1d516925c19c908a5b646d8",
+    "downloaded_zip_sha256":  "15b658171f82622975f9d72037c7ad1ce8a5124cd1d516925c19c908a5b646d8",
+    "executable":  "github-mcp-server.exe",
+    "executable_sha256":  "69f1ad367f0404e6e193520b18821f49e7d6eb4a3dfad8288cc6b12ca826a3e4",
+    "executable_version":  "2.3.0",
+    "executable_machine":  "Windows AMD64",
+    "cpu":  [
+                "AMD Ryzen 5 5600X 6-Core Processor"
+            ],
+    "stage3_report_sha256":  "9402fe275fa52a0bfed3556edea9ce499b7df3474e64057efd63fbcc24aa7620",
+    "stage3_fallback_sha256":  {
+                                   "apps\\backend\\server.mjs":  "a322dacfc498d2d2356d1cab2ec3e66ab836d310b46b217022a0467328debf71",
+                                   "apps\\backend\\analysis-client.mjs":  "4771f59a7c9c657626c94928c9d6bd8a24c166faf4bcf5a3f04c53a64941c564"
+                               },
+    "mcp_server_started":  false,
+    "test_dataset_opened":  false
+}

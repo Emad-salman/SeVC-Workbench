@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SeVC Workbench - Run Only (No Training)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\Start-SeVC.ps1\" -Mode Local",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

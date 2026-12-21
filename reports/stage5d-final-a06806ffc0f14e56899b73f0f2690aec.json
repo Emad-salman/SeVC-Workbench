@@ -1,0 +1,26 @@
+{
+    "status":  "PASS",
+    "run":  "a06806ffc0f14e56899b73f0f2690aec",
+    "endedUtc":  "2026-11-26T17:28:09.4752426Z",
+    "guard_sha256":  "cb2494f6ec25412f06afc4a181d1f0f2f8069bfe963cc40a84009e9768cf8c48",
+    "local":  {
+                  "local":  true,
+                  "posts":  2,
+                  "viewports":  [
+                                    1440,
+                                    390
+                                ]
+              },
+    "github":  {
+                   "github":  true,
+                   "commit":  "06341085e889e5bcffaf56418256c1f9f1f26fec",
+                   "githubAnalysisPosts":  2,
+                   "successfulGitHubReviews":  1,
+                   "expiredRequests":  1,
+                   "unenrolledRejected":  true,
+                   "expiryElapsedMs":  902600,
+                   "realGitHubDisconnect":  true,
+                   "localAfterDisconnect":  true
+               },
+    "test_dataset_opened":  false
+}

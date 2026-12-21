@@ -1,0 +1,8 @@
+.gh-input {display:grid;gap:.75rem;margin-top:.75rem}
+.gh-input p,.gh-input .toolbar{margin:.2rem 0}
+.gh-fields {display:grid;grid-template-columns:minmax(12rem,1.2fr) minmax(12rem,1fr) auto;align-items:end;gap:.8rem}
+.gh-input label{display:grid;gap:.3rem}.gh-input select{width:100%;min-width:0;background:#101c27;color:#dfedf3;border:1px solid #365064;border-radius:.4rem;padding:.6rem}
+.gh-input>button{justify-self:start}.gh-input code,.gh-provenance code{overflow-wrap:anywhere}
+.gh-provenance dl{display:grid;gap:.45rem}.gh-provenance dl>div{display:grid;grid-template-columns:minmax(8rem,13rem) 1fr;gap:.5rem}
+.gh-provenance dd{margin:0;min-width:0}.gh-event small{display:block;color:#a5b9c4}.gh-event small code{display:inline;overflow-wrap:anywhere}
+@media(max-width:850px){.gh-fields,.gh-provenance dl>div{grid-template-columns:1fr}}

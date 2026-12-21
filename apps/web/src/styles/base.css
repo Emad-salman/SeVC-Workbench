@@ -1,0 +1,26 @@
+:root {
+  color-scheme: dark;
+  --canvas: #10161d;
+  --surface: #151e27;
+  --line: #344451;
+  --text: #edf4f7;
+  --muted: #adc0cd;
+  --accent: #69dfd0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: var(--text);
+  background: var(--canvas);
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.workspace { max-width: 90rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 4rem); }
+.masthead {
+  min-height: 4.5rem; display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: .5rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line);
+}
+.wordmark { font-weight: 650; }
+.context, .description { color: var(--muted); }
+.intro { margin: clamp(2rem, 8vh, 7rem) 0; max-width: 48rem; }
+.eyebrow { color: var(--accent); font-size: .82rem; font-weight: 650; letter-spacing: .06em; }
+h1 { font-size: clamp(2.3rem, 5vw, 4.5rem); letter-spacing: -.045em; line-height: 1.05; margin: .5rem 0 1rem; }
+.description { max-width: 58ch; font-size: 1.06rem; line-height: 1.65; }

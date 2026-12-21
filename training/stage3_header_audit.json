@@ -1,0 +1,33 @@
+{
+  "header_pattern": "(\\d+(?:/\\d+)*)\\s+(\\S+[/\\\\]\\S+)\\s+(.+?)\\s+(\\d+)",
+  "categories": {
+    "API function call": {
+      "headers": 64403,
+      "matched_plain_id": 64403,
+      "matched_slash_id": 0,
+      "unmatched": 0,
+      "unmatched_examples": []
+    },
+    "Arithmetic expression": {
+      "headers": 22154,
+      "matched_plain_id": 22154,
+      "matched_slash_id": 0,
+      "unmatched": 0,
+      "unmatched_examples": []
+    },
+    "Array usage": {
+      "headers": 42229,
+      "matched_plain_id": 42229,
+      "matched_slash_id": 0,
+      "unmatched": 0,
+      "unmatched_examples": []
+    },
+    "Pointer usage": {
+      "headers": 291841,
+      "matched_plain_id": 291841,
+      "matched_slash_id": 0,
+      "unmatched": 0,
+      "unmatched_examples": []
+    }
+  }
+}

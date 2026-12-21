@@ -1,0 +1,30 @@
+{
+  "status": "PASS_COMPONENT_TRACE",
+  "case_and_full_duplicate_links_only": {
+    "components_in_pool": 5742,
+    "largest_component_in_pool": 69077
+  },
+  "after_adding_prefix_links": {
+    "components_in_pool": 5182,
+    "largest_component_in_pool": 70498
+  },
+  "inside_the_70498_component": {
+    "number_of_pre_prefix_components": 510,
+    "five_largest_pre_prefix_piece_sizes": [
+      69077,
+      47,
+      44,
+      36,
+      34
+    ],
+    "prefixes_linking_two_or_more_pre_prefix_components": 163,
+    "max_pre_prefix_components_linked_by_one_prefix": 51,
+    "full_sequences_observed_in_multiple_candidate_cases": 31044,
+    "distinct_numeric_case_keys": 10321,
+    "distinct_cve_case_keys": 5,
+    "largest_single_case_footprint": 4045
+  },
+  "split_created": false,
+  "source_case_report_sha256": "7be0dbad3ee2e9edc5943597c855848ba640146d0d759867d2b2626ba81a163c",
+  "runner_sha256": "166e52396e0e78dd8dcbff254f730c10d92f8b9ff654adae8f7ae355ed461baf"
+}

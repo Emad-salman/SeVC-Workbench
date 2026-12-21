@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "member_rows": 420627,
+  "sequence_groups": 165357,
+  "conflict_groups": 2031,
+  "conflict_rows": 14355,
+  "same_label_redundant_rows": 242946,
+  "retained_label_0": 136263,
+  "retained_label_1": 27063,
+  "retained_total": 163326,
+  "representative_order": "category COLLATE BINARY, then numeric block_1based",
+  "membership_source": "stage5_exact_audit/members.sqlite",
+  "membership_join_key": "group_id",
+  "parsed_provenance_key": [
+    "category",
+    "block_1based"
+  ],
+  "members_sqlite_sha256": "8c8a2eefdb0a355354a03d41980ff2f5e4719be72891cbdc2fea11e8cc94493c",
+  "source_audit_report_sha256": "31792c2f6c315f440fe468f8fe554f3da781dfe050c54e170683558312e49fc2",
+  "normalized_sha256_as_recorded_in_audit": "7fe40b04b6ae07044ba727a397ceeb7f66d8b28d529b52c35326e5e0815a39b4",
+  "decisions_sha256": "e0e3e57ceb4792df11c16603dace3de2a21e97265918e99e475ca43846c5d91d",
+  "runner_sha256": "bd2674ea19bbfd487c796afe79707d87c4d5b5f22addbf0dd1cdcee521e7b91b"
+}

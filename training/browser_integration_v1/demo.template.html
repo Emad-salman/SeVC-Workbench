@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Software Vulnerability Detection Web Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--sf:#fff;--ink:#16212b;--mu:#566673;--ln:#c9d2d9;--ac:#0f6e8c;--acx:#fff;--o:#ffd98a;--d:#cde7f2;--c:#e3d8f5;--f:#d6eed8;--wr:#9a5b00}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171d;--sf:#172129;--ink:#e6edf2;--mu:#93a4b1;--ln:#2b3944;--ac:#5cc0e0;--acx:#0b1318;--o:#5a4710;--d:#17394a;--c:#3a2d57;--f:#1f4226;--wr:#f0b45a}}
+:root[data-theme="dark"]{--bg:#10171d;--sf:#172129;--ink:#e6edf2;--mu:#93a4b1;--ln:#2b3944;--ac:#5cc0e0;--acx:#0b1318;--o:#5a4710;--d:#17394a;--c:#3a2d57;--f:#1f4226;--wr:#f0b45a}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 "Familjen Grotesk",system-ui,sans-serif}
+.w{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.1;margin:0 0 6px;letter-spacing:-.01em}
+h2{font-size:1.05rem;margin:0 0 8px}
+p{margin:0 0 8px}.mu{color:var(--mu)}.sm{font-size:.875rem}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:18px 0}
+.sv{background:var(--sf);border:1px solid var(--ln);border-radius:8px;padding:10px 12px}
+.sv b{display:block}.st{font-size:.85rem;color:var(--mu)}
+.st::before{content:"";display:inline-block;width:.7em;height:.7em;margin-right:6px;border:2px solid currentColor;border-radius:50%;vertical-align:-1px}
+.st.ok{color:var(--ac)}.st.ok::before{background:currentColor}
+.st.half{color:var(--wr)}.st.half::before{background:linear-gradient(90deg,currentColor 50%,transparent 50%)}
+.g2{display:grid;grid-template-columns:1fr;gap:16px}
+@media (min-width:920px){.g2{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.pn{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px;min-width:0}
+textarea{width:100%;min-height:360px;resize:vertical;font:400 13px/1.5 "Fira Code",ui-monospace,monospace;color:var(--ink);background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:10px;tab-size:4}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+button,.fl{font:600 .9rem "Familjen Grotesk",system-ui,sans-serif;border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover,.fl:hover{border-color:var(--ac)}
+button.pri{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:12px}
+.tabs button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;padding:8px 10px}
+.tabs button[aria-selected="true"]{border-bottom-color:var(--ac);color:var(--ac)}
+.vd{border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:8px;padding:10px 12px;margin-bottom:12px;background:var(--bg)}.vd.hit{border-left-color:var(--wr)}.chip.flag{border-color:var(--wr)}.chip.flag[aria-pressed="true"]{background:var(--wr);color:var(--acx)}.tb{border-collapse:collapse;width:100%;font-size:.85rem;margin:6px 0 10px}.tb th,.tb td{text-align:right;padding:5px 8px;border-bottom:1px solid var(--ln)}.tb th:first-child,.tb td:first-child{text-align:left}.tb th{font-weight:600}.tbw{overflow-x:auto}
+
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.stats span b{font-size:1.15rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font:500 .8rem "Fira Code",monospace;padding:4px 8px}
+.chip[aria-pressed="true"]{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+.code{border:1px solid var(--ln);border-radius:6px;overflow-x:auto;font:400 12.5px/1.6 "Fira Code",monospace;background:var(--bg)}
+.ln{display:grid;grid-template-columns:2.6rem 1fr auto;min-width:max-content;width:100%;border-left:4px solid transparent}
+.ln .g{color:var(--mu);text-align:right;padding-right:10px;user-select:none}
+.ln code{white-space:pre;font:inherit}.ln .t{font:600 .7rem "Familjen Grotesk",sans-serif;padding:0 8px;align-self:center}
+.dim code{opacity:.45}
+.r-origin{background:var(--o);border-left-color:var(--wr)}.r-data{background:var(--d);border-left-color:var(--ac)}
+.r-control{background:var(--c);border-left-color:#8b6bd1}.r-forward{background:var(--f);border-left-color:#4e9a55}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;margin:8px 0}
+.lg i{display:inline-block;width:.9em;height:.9em;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid var(--ln)}
+pre.tk{white-space:pre-wrap;word-break:break-word;font:400 12.5px/1.6 "Fira Code",monospace;background:var(--bg);border:1px solid var(--ln);border-radius:6px;padding:10px;margin:6px 0 0;max-height:320px;overflow:auto}
+.nt{border:1px solid var(--ln);border-radius:8px;padding:10px 12px;margin-bottom:10px}
+.nt h3{margin:0 0 4px;font:600 .95rem "Fira Code",monospace}.bd{font:600 .72rem "Familjen Grotesk";border:1px solid var(--ac);color:var(--ac);border-radius:4px;padding:1px 6px;margin-left:6px}
+ul.rm{list-style:none;padding:0;margin:0}ul.rm li{padding:10px 0;border-bottom:1px solid var(--ln)}ul.rm li:last-child{border:0}
+.em{padding:28px 8px;text-align:center}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>Software Vulnerability Detection Web Tool</h1>
+<p class="sm mu">KFU project · Independently trained slice-level BiGRU</p>
+<p class="mu">Paste or upload C/C++ code. The tool finds lines worth a closer look and shows the other lines each one depends on.</p>
+
+<div class="svc" aria-label="Project services">
+<div class="sv"><b>Code slicing and parsing</b></div>
+<div class="sv"><b>Deep learning inference</b></div>
+<div class="sv"><b>Web interface</b></div>
+</div>
+
+<div class="g2">
+<section class="pn" aria-label="Source code">
+<h2>Source code</h2>
+<textarea id="src" spellcheck="false" aria-label="C or C++ source code"></textarea>
+<div class="bar">
+<button class="pri" id="go">Analyze code</button>
+<button id="s1">Load guarded copy</button>
+<button id="s2">Load unguarded copy</button>
+<label class="fl">Upload file<input id="up" type="file" accept=".c,.cc,.cpp,.h,.hpp,.txt" hidden></label>
+</div>
+<p class="sm mu">Slicing here is a line-based dependency analysis that runs in your browser. It follows SySeVR’s two steps (syntax candidates, then semantic slices) but doesn’t build a full program dependence graph. The model scores each slice; treat flagged candidates as places to review, not confirmed vulnerabilities.</p>
+</section>
+
+<section class="pn" aria-label="Results">
+<div class="vd" id="verdict" aria-live="polite"></div>
+<div class="tabs" role="tablist">
+<button role="tab" aria-selected="true" data-t="sl">Candidates and slices</button>
+<button role="tab" aria-selected="false" data-t="ag">Notes</button>
+<button role="tab" aria-selected="false" data-t="mc">MCP tool call</button>
+<button role="tab" aria-selected="false" data-t="md">Model</button>
+</div>
+<div id="v"></div>
+</section>
+</div>
+</div>
+
+<script>
+const API_LIST=["StrNCat","getaddrinfo","_ui64toa","fclose","pthread_mutex_lock","gets_s","sleep","_ui64tot","freopen_s","_ui64tow","send","lstrcat","HMAC_Update","__fxstat","StrCatBuff","_mbscat","_mbstok_s","_cprintf_s","ldap_search_init_page","memmove_s","ctime_s","vswprintf","vswprintf_s","_snwprintf","_gmtime_s","_tccpy","*RC6*","_mbslwr_s","random","__wcstof_internal","_wcslwr_s","_ctime32_s","wcsncat*","MD5_Init","_ultoa","snprintf","memset","syslog","_vsnprintf_s","HeapAlloc","pthread_mutex_destroy","ChangeWindowMessageFilter","_ultot","crypt_r","_strupr_s_l","LoadLibraryExA","_strerror_s","LoadLibraryExW","wvsprintf","MoveFileEx","_strdate_s","SHA1","sprintfW","StrCatNW","_scanf_s_l","pthread_attr_init","_wtmpnam_s","snscanf","_sprintf_s_l","dlopen","sprintfA","timed_mutex","OemToCharA","ldap_delete_ext","sethostid","popen","OemToCharW","_gettws","vfork","_wcsnset_s_l","sendmsg","_mbsncat","wvnsprintfA","HeapFree","_wcserror_s","realloc","_snprintf*","wcstok","_strncat*","StrNCpy","_wasctime_s","push*","_lfind_s","CC_SHA512","ldap_compare_ext_s","wcscat_s","strdup","_chsize_s","sprintf_s","CC_MD4_Init","wcsncpy","_wfreopen_s","_wcsupr_s","_searchenv_s","ldap_modify_ext_s","_wsplitpath","CC_SHA384_Final","MD2","RtlCopyMemory","lstrcatW","MD4","MD5","_wcstok_s_l","_vsnwprintf_s","ldap_modify_s","strerror","_lsearch_s","_mbsnbcat_s","_wsplitpath_s","MD4_Update","_mbccpy_s","_strncpy_s_l","_snprintf_s","CC_SHA512_Init","fwscanf_s","_snwprintf_s","CC_SHA1","swprintf","fprintf","EVP_DigestInit_ex","strlen","SHA1_Init","strncat","_getws_s","CC_MD4_Final","wnsprintfW","lcong48","lrand48","write","HMAC_Init","_wfopen_s","wmemchr","_tmakepath","wnsprintfA","lstrcpynW","scanf_s","_mbsncpy_s_l","_localtime64_s","fstream.open","_wmakepath","Connection.open","_tccat","valloc","setgroups","unlink","fstream.put","wsprintfA","*SHA1*","_wsearchenv_s","ualstrcpyA","CC_MD5_Update","strerror_s","HeapCreate","ualstrcpyW","__xstat","_wmktemp_s","StrCatChainW","ldap_search_st","_mbstowcs_s_l","ldap_modify_ext","_mbsset_s","strncpy_s","move","execle","StrCat","xrealloc","wcsncpy_s","_tcsncpy*","execlp","RIPEMD160_Final","ldap_search_s","EnterCriticalSection","_wctomb_s_l","fwrite","_gmtime64_s","sscanf_s","wcscat","_strupr_s","wcrtomb_s","VirtualLock","ldap_add_ext_s","_mbscpy","_localtime32_s","lstrcpy","_wcsncpy*","CC_SHA1_Init","_getts","_wfopen","__xstat64","strcoll","_fwscanf_s_l","_mbslwr_s_l","RegOpenKey","makepath","seed48","CC_SHA256","sendto","execv","CalculateDigest","memchr","_mbscpy_s","_strtime_s","ldap_search_ext_s","_chmod","flock","__fxstat64","_vsntprintf","CC_SHA256_Init","_itoa_s","__wcserror_s","_gcvt_s","fstream.write","sprintf","recursive_mutex","strrchr","gethostbyaddr","_wcsupr_s_l","strcspn","MD5_Final","asprintf","_wcstombs_s_l","_tcstok","free","MD2_Final","asctime_s","_alloca","_wputenv_s","_wcsset_s","_wcslwr_s_l","SHA1_Update","filebuf.sputc","filebuf.sputn","SQLConnect","ldap_compare","mbstowcs_s","HMAC_Final","pthread_condattr_init","_ultow_s","rand","ofstream.put","CC_SHA224_Final","lstrcpynA","bcopy","system","CreateFile*","wcscpy_s","_mbsnbcpy*","open","_vsnwprintf","strncpy","getopt_long","CC_SHA512_Final","_vsprintf_s_l","scanf","mkdir","_localtime_s","_snprintf","_mbccpy_s_l","memcmp","final","_ultoa_s","lstrcpyW","LoadModule","_swprintf_s_l","MD5_Update","_mbsnset_s_l","_wstrtime_s","_strnset_s","lstrcpyA","_mbsnbcpy_s","mlock","IsBadHugeWritePtr","copy","_mbsnbcpy_s_l","wnsprintf","wcscpy","ShellExecute","CC_MD4","_ultow","_vsnwprintf_s_l","lstrcpyn","CC_SHA1_Final","vsnprintf","_mbsnbset_s","_i64tow","SHA256_Init","wvnsprintf","RegCreateKey","strtok_s","_wctime32_s","_i64toa","CC_MD5_Final","wmemcpy","WinExec","CreateDirectory*","CC_SHA256_Update","_vsnprintf_s_l","jrand48","wsprintf","ldap_rename_ext_s","filebuf.open","_wsystem","SHA256_Update","_cwscanf_s","wsprintfW","_sntscanf","_splitpath","fscanf_s","strpbrk","wcstombs_s","wscanf","_mbsnbcat_s_l","strcpynA","pthread_cond_init","wcsrtombs_s","_wsopen_s","CharToOemBuffA","RIPEMD160_Update","_tscanf","HMAC","StrCCpy","Connection.connect","lstrcatn","_mbstok","_mbsncpy","CC_SHA384_Update","create_directories","pthread_mutex_unlock","CFile.Open","connect","_vswprintf_s_l","_snscanf_s_l","fputc","_wscanf_s","_snprintf_s_l","strtok","_strtok_s_l","lstrcatA","snwscanf","pthread_mutex_init","fputs","CC_SHA384_Init","_putenv_s","CharToOemBuffW","pthread_mutex_trylock","__wcstoul_internal","_memccpy","_snwprintf_s_l","_strncpy*","wmemset","MD4_Init","*RC4*","strcpyW","_ecvt_s","memcpy_s","erand48","IsBadHugeReadPtr","strcpyA","HeapReAlloc","memcpy","ldap_rename_ext","fopen_s","srandom","_cgetws_s","_makepath","SHA256_Final","remove","_mbsupr_s","pthread_mutexattr_init","__wcstold_internal","StrCpy","ldap_delete","wmemmove_s","_mkdir","strcat","_cscanf_s_l","StrCAdd","swprintf_s","_strnset_s_l","close","ldap_delete_ext_s","ldap_modrdn","strchr","_gmtime32_s","_ftcscat","lstrcatnA","_tcsncat","OemToChar","mutex","CharToOem","strcpy_s","lstrcatnW","_wscanf_s_l","__lxstat64","memalign","MD2_Init","StrCatBuffW","StrCpyN","CC_MD5","StrCpyA","StrCatBuffA","StrCpyW","tmpnam_r","_vsnprintf","strcatA","StrCpyNW","_mbsnbset_s_l","EVP_DigestInit","_stscanf","CC_MD2","_tcscat","StrCpyNA","xmalloc","_tcslen","*MD4*","vasprintf","strxfrm","chmod","ldap_add_ext","alloca","_snscanf_s","IsBadWritePtr","swscanf_s","wmemcpy_s","_itoa","_ui64toa_s","EVP_DigestUpdate","__wcstol_internal","_itow","StrNCatW","strncat_s","ualstrcpy","execvp","_mbccat","EVP_MD_CTX_init","assert","ofstream.write","ldap_add","_sscanf_s_l","drand48","CharToOemW","swscanf","_itow_s","RIPEMD160_Init","CopyMemory","initstate","getpwuid","vsprintf","_fcvt_s","CharToOemA","setuid","malloc","StrCatNA","strcat_s","srand","getwd","_controlfp_s","olestrcpy","__wcstod_internal","_mbsnbcat","lstrncat","des_*","CC_SHA224_Init","set*","vsprintf_s","SHA1_Final","_umask_s","gets","setstate","wvsprintfW","LoadLibraryEx","ofstream.open","calloc","_mbstrlen","_cgets_s","_sopen_s","IsBadStringPtr","wcsncat_s","add*","nrand48","create_directory","ldap_search_ext","_i64toa_s","_ltoa_s","_cwscanf_s_l","wmemcmp","__lxstat","lstrlen","pthread_condattr_destroy","_ftcscpy","wcstok_s","__xmknod","pthread_attr_destroy","sethostname","_fscanf_s_l","StrCatN","RegEnumKey","_tcsncpy","strcatW","AfxLoadLibrary","setenv","tmpnam","_mbsncat_s_l","_wstrdate_s","_wctime64_s","_i64tow_s","CC_MD4_Update","ldap_add_s","_umask","CC_SHA1_Update","_wcsset_s_l","_mbsupr_s_l","strstr","_tsplitpath","memmove","_tcscpy","vsnprintf_s","strcmp","wvnsprintfW","tmpfile","ldap_modify","_mbsncat*","mrand48","sizeof","StrCatA","_ltow_s","*desencrypt*","StrCatW","_mbccpy","CC_MD2_Init","RIPEMD160","ldap_search","CC_SHA224","mbsrtowcs_s","update","ldap_delete_s","getnameinfo","*RC5*","_wcsncat_s_l","DriverManager.getConnection","socket","_cscanf_s","ldap_modrdn_s","_wopen","CC_SHA256_Final","_snwprintf*","MD2_Update","strcpy","_strncat_s_l","CC_MD5_Init","mbscpy","wmemmove","LoadLibraryW","_mbslen","*alloc","_mbsncat_s","LoadLibraryA","fopen","StrLen","delete","_splitpath_s","CreateFileTransacted*","MD4_Final","_open","CC_SHA384","wcslen","wcsncat","_mktemp_s","pthread_mutexattr_destroy","_snwscanf_s","_strset_s","_wcsncpy_s_l","CC_MD2_Final","_mbstok_s_l","wctomb_s","MySQL_Driver.connect","_snwscanf_s_l","*_des_*","LoadLibrary","_swscanf_s_l","ldap_compare_s","ldap_compare_ext","_strlwr_s","GetEnvironmentVariable","cuserid","_mbscat_s","strspn","_mbsncpy_s","ldap_modrdn2","LeaveCriticalSection","CopyFile","getpwd","sscanf","creat","RegSetValue","ldap_modrdn2_s","CFile.Close","*SHA_1*","pthread_cond_destroy","CC_SHA512_Update","*RC2*","StrNCatA","_mbsnbcpy","_mbsnset_s","crypt","excel","_vstprintf","xstrdup","wvsprintfA","getopt","mkstemp","_wcsnset_s","_stprintf","_sntprintf","tmpfile_s","OpenDocumentFile","_mbsset_s_l","_strset_s_l","_strlwr_s_l","ifstream.open","xcalloc","StrNCpyA","_wctime_s","CC_SHA224_Update","_ctime64_s","MoveFile","chown","StrNCpyW","IsBadReadPtr","_ui64tow_s","IsBadCodePtr","getc","OracleCommand.ExecuteOracleScalar","AccessDataSource.Insert","IDbDataAdapter.FillSchema","IDbDataAdapter.Update","GetWindowText*","SendMessage","SqlCommand.ExecuteNonQuery","streambuf.sgetc","streambuf.sgetn","OracleCommand.ExecuteScalar","SqlDataSource.Update","_Read_s","IDataAdapter.Fill","_wgetenv","_RecordsetPtr.Open*","AccessDataSource.Delete","Recordset.Open*","filebuf.sbumpc","DDX_*","RegGetValue","fstream.read*","SqlCeCommand.ExecuteResultSet","SqlCommand.ExecuteXmlReader","main","streambuf.sputbackc","read","m_lpCmdLine","CRichEditCtrl.Get*","istream.putback","SqlCeCommand.ExecuteXmlReader","SqlCeCommand.BeginExecuteXmlReader","filebuf.sgetn","OdbcDataAdapter.Update","filebuf.sgetc","SQLPutData","recvfrom","OleDbDataAdapter.FillSchema","IDataAdapter.FillSchema","CRichEditCtrl.GetLine","DbDataAdapter.Update","SqlCommand.ExecuteReader","istream.get","ReceiveFrom","_main","fgetc","DbDataAdapter.FillSchema","kbhit","UpdateCommand.Execute*","Statement.execute","fgets","SelectCommand.Execute*","getch","OdbcCommand.ExecuteNonQuery","CDaoQueryDef.Execute","fstream.getline","ifstream.getline","SqlDataAdapter.FillSchema","OleDbCommand.ExecuteReader","Statement.execute*","SqlCeCommand.BeginExecuteNonQuery","OdbcCommand.ExecuteScalar","SqlCeDataAdapter.Update","sendmessage","mysqlpp.DBDriver","fstream.peek","Receive","CDaoRecordset.Open","OdbcDataAdapter.FillSchema","_wgetenv_s","OleDbDataAdapter.Update","readsome","SqlCommand.BeginExecuteXmlReader","recv","ifstream.peek","_Main","_tmain","_Readsome_s","SqlCeCommand.ExecuteReader","OleDbCommand.ExecuteNonQuery","fstream.get","IDbCommand.ExecuteScalar","filebuf.sputbackc","IDataAdapter.Update","streambuf.sbumpc","InsertCommand.Execute*","RegQueryValue","IDbCommand.ExecuteReader","SqlPipe.ExecuteAndSend","Connection.Execute*","getdlgtext","ReceiveFromEx","SqlDataAdapter.Update","RegQueryValueEx","SQLExecute","pread","SqlCommand.BeginExecuteReader","AfxWinMain","getchar","istream.getline","SqlCeDataAdapter.Fill","OleDbDataReader.ExecuteReader","SqlDataSource.Insert","istream.peek","SendMessageCallback","ifstream.read*","SqlDataSource.Select","SqlCommand.ExecuteScalar","SqlDataAdapter.Fill","SqlCommand.BeginExecuteNonQuery","getche","SqlCeCommand.BeginExecuteReader","getenv","streambuf.snextc","Command.Execute*","_CommandPtr.Execute*","SendNotifyMessage","OdbcDataAdapter.Fill","AccessDataSource.Update","fscanf","QSqlQuery.execBatch","DbDataAdapter.Fill","cin","DeleteCommand.Execute*","QSqlQuery.exec","PostMessage","ifstream.get","filebuf.snextc","IDbCommand.ExecuteNonQuery","Winmain","fread","getpass","GetDlgItemTextCCheckListBox.GetCheck","DISP_PROPERTY_EX","pread64","Socket.Receive*","SACommand.Execute*","SQLExecDirect","SqlCeDataAdapter.FillSchema","DISP_FUNCTION","OracleCommand.ExecuteNonQuery","CEdit.GetLine","OdbcCommand.ExecuteReader","CEdit.Get*","AccessDataSource.Select","OracleCommand.ExecuteReader","OCIStmtExecute","getenv_s","DB2Command.Execute*","OracleDataAdapter.FillSchema","OracleDataAdapter.Fill","CComboBox.Get*","SqlCeCommand.ExecuteNonQuery","OracleCommand.ExecuteOracleNonQuery","mysqlpp.Query","istream.read*","CListBox.GetText","SqlCeCommand.ExecuteScalar","ifstream.putback","readlink","CHtmlEditCtrl.GetDHtmlDocument","PostThreadMessage","CListCtrl.GetItemText","OracleDataAdapter.Update","OleDbCommand.ExecuteScalar","stdin","SqlDataSource.Delete","OleDbDataAdapter.Fill","fstream.putback","IDbDataAdapter.Fill","_wspawnl","fwprintf","sem_wait","_unlink","ldap_search_ext_sW","signal","PQclear","PQfinish","PQexec","PQresultStatus"];
+const MODEL_DATA=@@MODEL_DATA@@;
+const TRAIN_INFO=@@TRAIN_INFO@@;
+/* ---- SeVC normalizer + BiGRU inference (mirrors norm.py / train.py) ---- */
+const N_KW=new Set('if else for while do switch case break continue return sizeof int char long short unsigned signed float double void struct union enum const static extern typedef volatile goto default NULL bool true false'.split(' '));
+const N_TYPE=/^(u?int\d*_t|size_t|ssize_t|wchar_t|FILE|time_t|off_t)$/;
+const N_TOK=/[A-Za-z_]\w*|\d+(?:\.\d+)?|""|->|\+\+|--|<<=?|>>=?|[<>=!+\-*\/%&|^]=|&&|\|\||\S/g;
+const N_DROP=new Set([';','{','}']);
+const API_EXACT=new Set(API_LIST.filter(a=>!a.includes('*')));
+const API_WILD=API_LIST.filter(a=>a.includes('*')).map(p=>new RegExp('^'+p.replace(/[.+?^${}()|[\]\\]/g,'\\$&').replace(/\*/g,'.*')+'$'));
+const isApi=w=>API_EXACT.has(w)||API_WILD.some(r=>r.test(w));
+function normalizeLines(lines){
+ const m=Object.create(null);let nv=0,nf=0;const out=[];
+ for(let t of lines){
+  t=t.replace(/"(?:\\.|[^"\\])*"/g,'""').replace(/\/\/.*$/,'');
+  const toks=t.match(N_TOK)||[];
+  toks.forEach((w,i)=>{
+   if(N_DROP.has(w))return;
+   if(!/^[A-Za-z_]/.test(w)){out.push(w);return;}
+   if(N_KW.has(w)||N_TYPE.test(w)){out.push(w);return;}
+   const call=toks[i+1]==='(';
+   if(call&&isApi(w)){out.push(w);return;}
+   if(Object.prototype.hasOwnProperty.call(m,w)){out.push(m[w]);return;}
+   m[w]=call?'FUN'+(++nf):'VAR'+(++nv);out.push(m[w]);});
+ }
+ return out;
+}
+function b64f32(s){const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Float32Array(u.buffer);}
+const MODEL=(()=>{const M=MODEL_DATA,o={emb:M.emb,hid:M.hid,th:M.th,maxlen:M.maxlen,stoi:Object.create(null)};
+ M.itos.forEach((w,i)=>o.stoi[w]=i);
+ for(const k of ['e','wih','whh','bih','bhh','wihr','whhr','bihr','bhhr','wo','bo'])o[k]=b64f32(M[k]);return o;})();
+const sig=x=>1/(1+Math.exp(-x));
+function gruDir(ids,E,H,wih,whh,bih,bhh,rev){
+ const T=ids.length,out=new Float32Array(T*H);let h=new Float32Array(H);
+ for(let s=0;s<T;s++){const t=rev?T-1-s:s,x=ids[t];const nh=new Float32Array(H);
+  for(let j=0;j<H;j++){
+   let r=bih[j]+bhh[j],z=bih[H+j]+bhh[H+j],ni=bih[2*H+j],nhh=bhh[2*H+j];
+   const ri=j*E,zi=(H+j)*E,ni_=(2*H+j)*E;
+   for(let k=0;k<E;k++){const v=MODEL.e[x*E+k];r+=wih[ri+k]*v;z+=wih[zi+k]*v;ni+=wih[ni_+k]*v;}
+   const rh=j*H,zh=(H+j)*H,nh_=(2*H+j)*H;
+   for(let k=0;k<H;k++){const v=h[k];r+=whh[rh+k]*v;z+=whh[zh+k]*v;nhh+=whh[nh_+k]*v;}
+   r=sig(r);z=sig(z);const n=Math.tanh(ni+r*nhh);nh[j]=(1-z)*n+z*h[j];}
+  h=nh;out.set(h,t*H);}
+ return out;}
+function encodeTokens(tokens){return tokens.slice(0,MODEL.maxlen).map(w=>MODEL.stoi[w] ?? 1);}
+function flagScore(score){return score>=MODEL.th;}
+function scoreTokens(tokens){
+ const M=MODEL,E=M.emb,H=M.hid;
+ const ids=encodeTokens(tokens);
+ if(!ids.length)return 0;
+ const f=gruDir(ids,E,H,M.wih,M.whh,M.bih,M.bhh,false),b=gruDir(ids,E,H,M.wihr,M.whhr,M.bihr,M.bhhr,true);
+ const T=ids.length;let s=M.bo[0];
+ for(let j=0;j<H;j++){let mf=-Infinity,mb=-Infinity;for(let t=0;t<T;t++){mf=Math.max(mf,f[t*H+j]);mb=Math.max(mb,b[t*H+j]);}
+  s+=M.wo[j]*mf+M.wo[H+j]*mb;}
+ return sig(s);
+}
+
+const KW=new Set('if else for while do switch case break continue return sizeof int char long short unsigned signed float double void struct union enum const static extern typedef volatile goto default NULL'.split(' '));
+const TYPE=/^(u?int\d*_t|size_t|ssize_t|bool|FILE|wchar_t)$/;
+const NOTDECL=new Set(['return','else','goto','case','sizeof','if','while','for','switch','do']);
+const RISK={
+strcpy:['CWE-119','Copies until the source string ends, with no limit tied to the destination size.','Use snprintf, or strncpy with the destination size, and terminate the result.'],
+strcat:['CWE-119','Appends without checking how much room is left in the destination.','Use strncat or snprintf with the remaining space.'],
+sprintf:['CWE-119','Writes formatted output with no size limit.','Use snprintf with the buffer size.'],
+vsprintf:['CWE-119','Writes formatted output with no size limit.','Use vsnprintf with the buffer size.'],
+gets:['CWE-119','Reads a line of any length; the buffer size can’t be given.','Use fgets with the buffer size.'],
+memcpy:['CWE-119','Copies a number of bytes that nothing here ties to the destination size.','Check the length against both buffer sizes first.'],
+memmove:['CWE-119','Moves a number of bytes that nothing here ties to the destination size.','Check the length against both buffer sizes first.'],
+strncpy:['CWE-119','Doesn’t add a terminator when the source fills the limit, and the limit may be wrong.','Pass sizeof(dest) - 1 and terminate the result by hand.'],
+scanf:['CWE-119','A %s conversion without a width reads past the end of the target.','Give every %s a maximum width.'],
+sscanf:['CWE-119','A %s conversion without a width reads past the end of the target.','Give every %s a maximum width.'],
+read:['CWE-119','The byte count may be larger than the buffer.','Cap the count at the buffer size.'],
+recv:['CWE-119','The byte count may be larger than the buffer.','Cap the count at the buffer size.'],
+malloc:['CWE-399','The size may overflow, and the result may be NULL.','Check the size calculation and test the result for NULL.'],
+free:['CWE-399','The pointer may be freed twice or used after this call.','Set the pointer to NULL after freeing and check later uses.'],
+alloca:['CWE-399','Stack allocation of a size that may be large or attacker-controlled.','Use a bounded size, or heap allocation with a check.']};
+const GEN={AU:['CWE-119','An array element is read or written. The slice shows whether the index is bounded.','Check the index against the array size before use.'],
+PU:['CWE-476','A pointer is dereferenced. It may be NULL or point outside its object.','Test for NULL and confirm the offset stays in range.'],
+AE:['CWE-190','An arithmetic result may overflow or wrap, especially if it feeds a size or index.','Validate operand ranges, or use a wider type or checked arithmetic.']};
+const CATN={FC:'function call',AU:'array usage',PU:'pointer usage',AE:'arithmetic expression'};
+const MOD={strcpy:[0],strcat:[0],strncpy:[0],strncat:[0],memcpy:[0],memmove:[0],memset:[0],sprintf:[0],snprintf:[0],vsprintf:[0],gets:[0],fgets:[0],fread:[0],read:[1],recv:[1],scanf:'*',sscanf:'*',fscanf:'*'};
+const DECL=/^((?:(?:const|static|unsigned|signed|struct|volatile)\s+)*[A-Za-z_]\w*[\s*]+)(?=\**\s*[A-Za-z_]\w*\s*(?:\[[^\]]*\])?\s*(?:=|;|,))/;
+const HDR=/^\s*(?:[A-Za-z_][\w\s*]*?)\b([A-Za-z_]\w*)\s*\(([^;]*)\)\s*(\{)?\s*$/;
+const CTL=/^(if|else\s+if|while|for|switch|else|do)\b/;
+
+function splitArgs(t){const o=[];let d=0,c='';for(const ch of t){if(ch==='('||ch==='[')d++;if(ch===')'||ch===']')d--;if(ch===','&&!d){o.push(c);c='';}else c+=ch;}if(c.trim())o.push(c);return o;}
+function declOf(s){if(NOTDECL.has(s.split(/\W/)[0]))return null;const m=s.match(DECL);if(!m)return null;const rest=s.slice(m[0].length);const n=rest.match(/^\**\s*([A-Za-z_]\w*)/);return n?{name:n[1],rest}:null;}
+
+function parse(s,hm){
+ const defs=new Set(),calls=[],cn=new Set();
+ const body=s.replace(/(->|\.)\s*[A-Za-z_]\w*/g,'$1');
+ for(const m of body.matchAll(/([A-Za-z_]\w*)\s*\(/g)){cn.add(m[1]);if(KW.has(m[1]))continue;
+  let d=1,j=m.index+m[0].length;const st=j;
+  while(j<body.length&&d){const ch=body[j++];if(ch==='(')d++;else if(ch===')')d--;}
+  calls.push({n:m[1],args:splitArgs(body.slice(st,d?j:j-1))});}
+ const vars=new Set((body.match(/[A-Za-z_]\w*/g)||[]).filter(n=>!KW.has(n)&&!cn.has(n)&&!TYPE.test(n)));
+ if(hm){hm[2].split(',').forEach(p=>{const ids=(p.match(/[A-Za-z_]\w*/g)||[]).filter(n=>!KW.has(n)&&!TYPE.test(n));if(ids.length)defs.add(ids[ids.length-1]);});
+  return {vars,defs,mods:new Set(),calls:[],hdr:true,s};}
+ const dc=declOf(s);if(dc)defs.add(dc.name);
+ const a=s.match(/^\**\s*([A-Za-z_]\w*)\s*(?:\[[^\]]*\]\s*)*(?:(?:->|\.)\s*\w+\s*)*(?:=(?!=)|[-+*\/%&|^]=|<<=|>>=|\+\+|--)/);
+ if(a&&!KW.has(a[1]))defs.add(a[1]);
+ const f=s.match(/^for\s*\(\s*(?:[A-Za-z_]\w*[\s*]+)?([A-Za-z_]\w*)\s*=/);if(f)defs.add(f[1]);
+ const mods=new Set(defs);
+ calls.forEach(c=>{if(!Object.hasOwn(MOD,c.n))return;const m=MOD[c.n];
+  (m==='*'?c.args.slice(1):m.map(k=>c.args[k]).filter(Boolean)).forEach(x=>{
+   const n=(x.match(/[A-Za-z_]\w*/g)||[]).find(w=>!KW.has(w));if(n){mods.add(n);defs.add(n);}});});
+ return {vars,defs,mods,calls,dc,s};
+}
+
+function detect(p){
+ const out=[];if(p.hdr)return out;
+ p.calls.forEach(c=>{if(Object.hasOwn(RISK,c.n))out.push({cat:'FC',tok:c.n+'()'});});
+ const st=p.dc?p.dc.rest:p.s;
+ if(p.dc&&!/=/.test(st))return out;
+ const am=st.match(/[A-Za-z_]\w*\s*\[[^\]]+\]/);if(am)out.push({cat:'AU',tok:am[0].replace(/\s+/g,'')});
+ const pm=st.match(/(?:^|[=(,;{+\-*\/&|!<>?:])\s*(\*\s*[A-Za-z_(]\w*)/);
+ if(pm||/->/.test(st))out.push({cat:'PU',tok:pm?pm[1].replace(/\s+/g,''):'->'});
+ const ab=st.replace(/->|\+\+|--/g,' ');
+ const em=ab.match(/[\w)\]]\s*(?:<<|>>|[+\-*\/%])\s*[\w(]/)||ab.match(/[\w\]]\s*(?:\+=|-=|\*=|\/=|%=|<<=|>>=)/);
+ if(em)out.push({cat:'AE',tok:em[0].replace(/\s+/g,' ')});
+ return out;
+}
+
+function analyze(src){
+ const clean=src.replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,' ')).replace(/\/\/.*$/gm,'').replace(/"(?:\\.|[^"\\\n])*"/g,'""');
+ const raw=src.split('\n'),L=clean.split('\n'),info=[],ctl=[],fn=[],userFns=new Set();
+ let depth=0,stack=[],pend=null,cur=-1,fd=0;
+ L.forEach((t,i)=>{
+  let s=t.trim();const m=s.match(/^(\}\s*)+/);let lead=0;
+  if(m){lead=(m[0].match(/\}/g)).length;depth-=lead;while(stack.length&&stack[stack.length-1].d>=depth)stack.pop();s=s.slice(m[0].length).trim();}
+  const isCtl=CTL.test(s);
+  ctl[i]=stack.map(f=>f.h).concat(pend!==null?[pend]:[]);
+  const had=pend;pend=null;let hm=null;
+  if(cur<0&&!isCtl&&!NOTDECL.has(s.split(/\W/)[0])&&(hm=s.match(HDR))){cur=i;fd=depth;userFns.add(hm[1]);}
+  fn[i]=cur;
+  const o=(s.match(/\{/g)||[]).length,c=(s.match(/\}/g)||[]).length;
+  if(isCtl){if(o>c)stack.push({h:i,d:depth});else if(!/[;}]\s*$/.test(s))pend=i;}
+  else if(had!==null&&s[0]==='{')stack.push({h:had,d:depth});
+  depth+=o-c;
+  if(c>0)while(stack.length&&stack[stack.length-1].d>=depth)stack.pop();
+  info[i]=parse(s,hm);
+  if(cur>=0&&i>cur&&depth<=fd&&(c>0||lead>0)){cur=-1;}
+ });
+ const cands=[];
+ info.forEach((p,i)=>detect(p).forEach(d=>{if(cands.length<60)cands.push({id:cands.length+1,line:i,...d});}));
+ const A={raw,clean:L,info,ctl,fn,userFns,cands};
+ cands.forEach(k=>{k.sl=makeSlice(A,k);k.tok=k.tok;k.norm=normalizeLines(k.sl.map(([i])=>A.clean[i]));k.score=scoreTokens(k.norm);k.flag=flagScore(k.score);});
+ return A;
+}
+
+function makeSlice(A,k){
+ const {info,ctl,fn}=A,o=k.line,ok=i=>fn[i]===fn[o]||fn[i]===-1;
+ const S=new Map([[o,'origin']]),V=new Set(info[o].vars);
+ let ch=true,g=0;
+ while(ch&&g++<30){ch=false;
+  for(const l of [...S.keys()])for(const h of ctl[l])if(!S.has(h)&&ok(h)){S.set(h,'control');info[h].vars.forEach(v=>V.add(v));ch=true;}
+  for(let i=o-1;i>=0;i--){if(S.has(i)||!ok(i))continue;
+   if([...info[i].defs].some(v=>V.has(v))){S.set(i,'data');info[i].vars.forEach(v=>V.add(v));ch=true;}}}
+ const M=new Set(info[o].mods);
+ for(let i=o+1;i<info.length;i++){if(!ok(i)||S.has(i))continue;
+  if([...info[i].vars].some(v=>M.has(v))){S.set(i,'forward');info[i].defs.forEach(v=>M.add(v));}}
+ for(const l of [...S.keys()])for(const h of ctl[l])if(!S.has(h)&&ok(h))S.set(h,'control');
+ return [...S.entries()].sort((a,b)=>a[0]-b[0]);
+}
+
+//--UI--
+const SAMPLES={
+s1:`void process_data(char *input) {
+    char buffer[100];
+    int len = strlen(input);
+    if (len < 100) {
+        strcpy(buffer, input);
+    }
+}`,
+s2:`#include <string.h>
+#include <stdlib.h>
+
+void copy_name(char *name, int count) {
+    char buf[32];
+    int total = count * 64;
+    char *tmp = malloc(total);
+    strcpy(buf, name);
+    for (int i = 0; i <= count; i++) {
+        buf[i] = name[i];
+    }
+    free(tmp);
+}`};
+let A=null,sel=1,tab='sl';
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function run(){const t=$('#src').value;A=t.trim()?analyze(t):null;sel=1;draw();}
+function guard(k){const g=k.sl.filter(([i,r])=>r==='control'&&/[<>]=?|sizeof|strlen/.test(A.clean[i]));
+ return g.length?`A condition on line ${g[0][0]+1} compares a value in this slice. Confirm its limit matches the size of what’s being written.`:'No condition in this slice limits the value. Look for a missing check.';}
+function view(){
+ if(!A)return `<div class="em"><p><b>Nothing to analyze yet.</b></p><p class="mu">Paste C/C++ code, upload a file, or load one of the samples, then choose Analyze code.</p></div>`;
+ const n=A.cands.length,cnt=c=>A.cands.filter(k=>k.cat===c).length;
+ if(tab==='sl'){
+  if(!n)return `<div class="em"><p><b>No candidates found.</b></p><p class="mu">No risky library calls, array accesses, pointer dereferences or arithmetic turned up in this code.</p></div>`;
+  const k=A.cands.find(c=>c.id===sel)||A.cands[0],map=new Map(k.sl);
+  const avg=(A.cands.reduce((s,c)=>s+c.sl.length,0)/n).toFixed(1);
+  return `<div class="stats"><span><b>${A.raw.length}</b> lines</span><span><b>${n}</b> candidates</span><span><b>${avg}</b> lines per slice</span><span class="mu sm">Calls ${cnt('FC')}, arrays ${cnt('AU')}, pointers ${cnt('PU')}, arithmetic ${cnt('AE')}</span></div>
+  <div class="chips" role="group" aria-label="Candidates">${A.cands.map(c=>`<button class="chip${c.flag?' flag':''}" data-k="${c.id}" aria-pressed="${c.id===k.id}">L${c.line+1} ${c.cat} ${esc(c.tok)} ${(c.score*100).toFixed(0)}%</button>`).join('')}</div>
+  <div class="lg"><span><i style="background:var(--o)"></i>origin</span><span><i style="background:var(--d)"></i>data dependency</span><span><i style="background:var(--c)"></i>control dependency</span><span><i style="background:var(--f)"></i>forward use</span></div>
+  <div class="code">${A.raw.map((t,i)=>{const r=map.get(i);return `<div class="ln ${r?'r-'+r:'dim'}"><span class="g">${i+1}</span><code>${esc(t)||' '}</code>${r?`<span class="t">${r}</span>`:''}</div>`}).join('')}</div>
+  <h2 style="margin-top:14px">Model score for this slice: ${(k.score*100).toFixed(1)}%</h2>
+  <p class="sm">${k.flag?'Flagged as likely vulnerable.':'Below the flagging threshold.'} The cut-off is ${(MODEL.th*100).toFixed(0)}%, chosen on validation data. Chip percentages show each candidate’s score.</p>
+  <h2 style="margin-top:14px">Normalized tokens for this slice</h2>
+  <p class="sm mu">Your variable names become VAR1, VAR2 and other functions become FUN1. Library calls from the paper’s list of 811 stay as written. The model reads the first ${MODEL.maxlen} tokens of this sequence.</p>
+  <pre class="tk">${esc(k.norm.join(' '))}</pre>`;}
+ if(tab==='ag'){
+  if(!n)return `<div class="em"><p><b>No candidates to explain.</b></p></div>`;
+  return `<p class="sm mu">Plain-English notes for each candidate, written from fixed rules per function and category.</p>`+A.cands.map(k=>{
+   const r=k.cat==='FC'?RISK[k.tok.replace('()','')]:GEN[k.cat];
+   return `<div class="nt"><h3>Line ${k.line+1}: ${esc(k.tok)}<span class="bd">${r[0]}</span></h3><p class="sm mu">${CATN[k.cat]}</p><p class="sm">${r[1]}</p><p class="sm"><b>Safer pattern:</b> ${r[2]}</p><p class="sm"><b>Guard check:</b> ${guard(k)}</p></div>`}).join('');}
+ if(tab==='mc'){
+  const k=A.cands.find(c=>c.id===sel)||A.cands[0];
+  const req={tool:'slice_code',arguments:{language:'c',source:`<${$('#src').value.length} characters>`,max_candidates:60}};
+  const res=k?{status:'ok',candidate_count:n,selected:{id:k.id,line:k.line+1,category:k.cat,token:k.tok,slice_lines:k.sl.map(([i,r])=>({line:i+1,role:r})),normalized:k.norm.join(' ')}}:{status:'ok',candidate_count:0};
+  return `<p class="sm">The slicing service is exposed as one MCP tool with a fixed JSON input and output. Below is the call and reply for the code on the left.</p>
+  <h2>Request</h2><pre class="tk">${esc(JSON.stringify(req,null,2))}</pre><h2 style="margin-top:12px">Response (selected candidate)</h2><pre class="tk">${esc(JSON.stringify(res,null,2))}</pre>
+  <p class="sm mu" style="margin-top:8px">On this page the same code runs directly in your browser, so no MCP transport is involved.</p>`;}
+}
+function pc(x){return x==null?'—':(x*100).toFixed(2)+'%';}
+function modelTab(){
+ const T=TRAIN_INFO,t=T.overall,C=T.counts,cm=t.confusion_matrix;
+ const row=(name,r)=>`<tr><td>${name}</td><td>${r.rows.toLocaleString()}</td><td>${pc(r.accuracy)}</td><td>${pc(r.precision)}</td><td>${pc(r.recall)}</td><td>${pc(r.f1)}</td></tr>`;
+ return `<h2>Our slice-level BiGRU</h2>
+ <p class="sm">This model was trained by our team. It reads the first ${MODEL.maxlen} normalized tokens, using a train-only vocabulary of ${MODEL_DATA.itos.length} entries including PAD and UNK. It uses ${MODEL.emb}-dimensional embeddings, ${MODEL.hid} GRU units per direction and max pooling over valid tokens. Its score is a review signal, not a calibrated probability.</p>
+ <h2 style="margin-top:14px">How we split the data</h2>
+ <p class="sm">The SySeVR release contained ${C.raw.toLocaleString()} slices. Removing conflicting exact sequences and keeping one representative per other full sequence left ${C.dedup.toLocaleString()}. We retained ${C.retained.toLocaleString()} after quarantining sequences or visible prefixes shared across families. We used a case- and relatedness-grouped, leakage-reduced split: ${C.train.toLocaleString()} Train, ${C.val.toLocaleString()} Validation and ${C.test.toLocaleString()} Test. The split audit found no exact encoded input shared across splits. This does not rule out all near duplicates.</p>
+ <p class="sm">Trained for ${T.epochs} epochs. Epoch ${T.epoch} and threshold ${T.threshold.toFixed(3)} were selected using validation only (label-1 F1: ${pc(T.validation_f1)}). A slice is flagged when its unrounded score meets or exceeds the threshold.</p>
+ <h2 style="margin-top:14px">Final held-out slice results</h2>
+ <div class="tbw"><table class="tb"><thead><tr><th>Group</th><th>Slices</th><th>Accuracy</th><th>Precision (1)</th><th>Recall (1)</th><th>F1 (1)</th></tr></thead><tbody>
+ ${row('All slices',t)}${Object.entries(T.categories).map(([name,r])=>row(name,r)).join('')}</tbody></table></div>
+ <p class="sm">Confusion matrix [[TN, FP], [FN, TP]]: [[${cm[0].join(', ')}], [${cm[1].join(', ')}]]. Each slice counts once under its representative category.</p>
+ <p class="sm mu">The frozen model was evaluated once on retained labeled SeVC slices. These results do not measure how many vulnerabilities the browser’s candidate detector and line-based slicer find in an entire program.</p>`;}
+function verdict(){const e=$('#verdict');
+ if(!A||!A.cands.length){e.className='vd';e.innerHTML=`<b>Model verdict.</b> <span class="sm">${A?'No candidates, so there is nothing to score.':'Analyze some code to see it.'}</span>`;return;}
+ const f=A.cands.filter(k=>k.flag),top=[...A.cands].sort((a,b)=>b.score-a.score)[0];
+ e.className='vd'+(f.length?' hit':'');
+ e.innerHTML=f.length?`<b>${f.length} of ${A.cands.length} candidates flagged as likely vulnerable.</b> <span class="sm">Highest: line ${top.line+1}, ${esc(top.tok)}, scored ${(top.score*100).toFixed(0)}%.</span>`:`<b>No candidates flagged.</b> <span class="sm">All ${A.cands.length} scored below ${(MODEL.th*100).toFixed(0)}%. Highest: line ${top.line+1}, ${esc(top.tok)}, ${(top.score*100).toFixed(0)}%.</span>`;}
+function draw(){$('#v').innerHTML=tab==='md'?modelTab():view();verdict();
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+ document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{sel=+b.dataset.k;draw();});}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw();});
+$('#go').onclick=run;
+$('#s1').onclick=()=>{$('#src').value=SAMPLES.s1;run();};
+$('#s2').onclick=()=>{$('#src').value=SAMPLES.s2;run();};
+$('#up').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#src').value=String(r.result);run();};r.readAsText(f);};
+$('#src').value=SAMPLES.s2;run();
+</script>
+</body>
+</html>

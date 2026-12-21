@@ -1,0 +1,204 @@
+{
+  "status": "STAGE4E_HTTP_PARITY_PASS",
+  "verified_utc": "2026-11-26T15:17:01.710Z",
+  "node": "v26.13.1",
+  "repository": "Emad-salman/sevc-mcp-demo",
+  "revisions": [
+    {
+      "revision": "A",
+      "provenance": {
+        "repository": "Emad-salman/sevc-mcp-demo",
+        "branch": "main",
+        "commitSha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+        "path": "fixtures/array_sum.c",
+        "blobSha": "5830c33d448e578dfd2f73e57ca097d459d33e69",
+        "byteLength": 203,
+        "sourceSha256": "1f9fed03ca67926ffd236f75c519f5f8e6634b4dd34ae5148ea9fa663f2dcec6"
+      },
+      "candidates": 3,
+      "complete_analysis_sha256": "1efbb4d8b60e6b5883d945f20aab3fd7e3805215ee574b7cba68a8a3b4a7405e",
+      "max_abs_score_difference": 0,
+      "trace": [
+        {
+          "requestId": "16a8b073-b76c-4dd4-bdb9-18d861448af9",
+          "server": "github",
+          "tool": "get_file_contents",
+          "outcome": "ok",
+          "elapsedMs": 321
+        },
+        {
+          "requestId": "16a8b073-b76c-4dd4-bdb9-18d861448af9",
+          "server": "sevc-analysis",
+          "tool": "analyze_source",
+          "outcome": "ok",
+          "elapsedMs": 17
+        }
+      ]
+    },
+    {
+      "revision": "B",
+      "provenance": {
+        "repository": "Emad-salman/sevc-mcp-demo",
+        "branch": "main",
+        "commitSha": "06341085e889e5bcffaf56418256c1f9f1f26fec",
+        "path": "fixtures/array_sum.c",
+        "blobSha": "5033d4d8ee7e073cd06730f703ba4b5b17dd2825",
+        "byteLength": 238,
+        "sourceSha256": "fb5e551ad61ca618f127e6c80de56daed0efd25a2a91242bcef59b649ace3044"
+      },
+      "candidates": 3,
+      "complete_analysis_sha256": "36972610d7c39cc4e25ebb1686283753f1e631365e8eb3f6f92787b95ea05175",
+      "max_abs_score_difference": 0,
+      "trace": [
+        {
+          "requestId": "5a827d67-41fd-472b-ba33-c8fad67ddcc4",
+          "server": "github",
+          "tool": "get_file_contents",
+          "outcome": "ok",
+          "elapsedMs": 346
+        },
+        {
+          "requestId": "5a827d67-41fd-472b-ba33-c8fad67ddcc4",
+          "server": "sevc-analysis",
+          "tool": "analyze_source",
+          "outcome": "ok",
+          "elapsedMs": 5
+        }
+      ]
+    }
+  ],
+  "negative_controls": [
+    {
+      "name": "unauthorized repository",
+      "http": 403,
+      "wire_calls": 0
+    },
+    {
+      "name": "unverified commit",
+      "http": 409,
+      "wire_calls": 0
+    },
+    {
+      "name": "unknown handle",
+      "http": 409,
+      "wire_calls": 0
+    },
+    {
+      "name": "unlisted file",
+      "http": 404,
+      "wire_calls": 0
+    },
+    {
+      "name": "path traversal",
+      "http": 400,
+      "wire_calls": 0
+    },
+    {
+      "name": "attempted pin override",
+      "http": 400,
+      "wire_calls": 0
+    },
+    {
+      "name": "foreign origin",
+      "http": 403,
+      "wire_calls": 0
+    },
+    {
+      "name": "tamper",
+      "http": 502,
+      "wire_calls": 1,
+      "sevc_calls": 0,
+      "retries": 0
+    },
+    {
+      "name": "untyped",
+      "http": 502,
+      "wire_calls": 1,
+      "sevc_calls": 0,
+      "retries": 0
+    },
+    {
+      "name": "403",
+      "http": 403,
+      "wire_calls": 1,
+      "sevc_calls": 0,
+      "retries": 0
+    },
+    {
+      "name": "429",
+      "http": 429,
+      "wire_calls": 1,
+      "sevc_calls": 0,
+      "retries": 0
+    },
+    {
+      "name": "timeout",
+      "http": 504,
+      "wire_calls": 1,
+      "sevc_calls": 0,
+      "retries": 0,
+      "installed_sdk": "2.4.0",
+      "sdk_deadline": {
+        "type": "SdkError",
+        "code": "REQUEST_TIMEOUT"
+      },
+      "elapsed_ms": 15012
+    }
+  ],
+  "successful_requests_used_real_unmodified_mcp_replies": true,
+  "source_hash_verified_at_sevc_wire": true,
+  "tool_counts_checked_per_request": true,
+  "github_credential_verified_only_in_github_child": true,
+  "production_github_tools": [
+    "get_file_contents",
+    "get_repository_tree",
+    "list_branches"
+  ],
+  "one_connection_per_server_per_online_host": true,
+  "local_after_real_github_disconnect": {
+    "candidates": 6,
+    "categories": [
+      "AE",
+      "AU",
+      "FC",
+      "PU"
+    ]
+  },
+  "no_token_local_paste_verified": true,
+  "inflight_request_drained": true,
+  "host_and_child_exits_verified": true,
+  "port_released": true,
+  "source_executed": false,
+  "test_dataset_opened": false,
+  "failure_evidence": "Verifier-only: altered file bytes, untyped MCP error, typed SDK 403/429, withheld reply. Actual transport close for disconnect. No live GitHub quota exhaustion claimed.",
+  "frozen_sha256_before_and_after": {
+    "apps/backend/server-stage4.mjs": "5f05f2b1e16b27670201a6a27679d6789fe15c6c27d724c2fd84ec40f2141851",
+    "apps/backend/github-source.mjs": "9e6f48533ca374a7ed24c31bc9f5989147a240e818514cf993de7d187a713ab7",
+    "apps/backend/github/snapshot-store.mjs": "027e88a60209a0be0abd79f7009d27b8b46eefb3d63a20af709e6d8dde8187ed",
+    "apps/backend/github/source-integrity.mjs": "16f94f46a9e4ce3e4b6b62d597fba7c2b24b8dba65e8a601bfe4dbe23c2084af",
+    "tools/github-mcp/v2.3.0/github-mcp-server.exe": "69f1ad367f0404e6e193520b18821f49e7d6eb4a3dfad8288cc6b12ca826a3e4",
+    "reports/stage4b-github-discovery.json": "ba55c29b4441eca27f34ae772a870a167f908aaa3abef88219799d70d32be32f",
+    "reports/stage4b-private-access.json": "b876e30eb2099e4161f5df12a68b33e9661ad8059431db4f57a7453386d40e8d",
+    "reports/stage4d-verified-pins.json": "5baae05c73f7c5b2a57f9b78929ebe3f945bb766b186eb9d0cc2648d738fce59",
+    "reports/stage4c-two-revision.json": "6a128b0979fd15d184c61e205219209bd626964295bcaf184fd1d10b50c5831e",
+    "reports/stage3-host-parity.json": "9402fe275fa52a0bfed3556edea9ce499b7df3474e64057efd63fbcc24aa7620",
+    "reports/stage4d-two-server-bridge.json": "f01308b23cd22e5bcd37a3a77385a1322f175fb44b5e094940d8e648c30885ac",
+    "apps/backend/server.mjs": "a322dacfc498d2d2356d1cab2ec3e66ab836d310b46b217022a0467328debf71",
+    "apps/backend/analysis-client.mjs": "4771f59a7c9c657626c94928c9d6bd8a24c166faf4bcf5a3f04c53a64941c564",
+    "apps/backend/package-lock.json": "2c7b0665c4f0693202aa2ec15b9f808bad4b80c03678e20c7ffffd7e22f1031c",
+    "servers/sevc-analysis/server.mjs": "f26c34d35a3bf9224c389aa5ef05f527086c52e3f116fd6927c83dca231334b3",
+    "servers/sevc-analysis/package-lock.json": "0b981a1291b4acad05e2717662b386f8dd3cba7716aad3f65d3bd1a215a298fd",
+    "baseline/vuln-slicer-kfu.html": "d97bb7082f67e1ed40e08477bf2ef5da3f48a64643ce6d2fd0e2eea1ee72cd33",
+    "baseline/parity_report.json": "f5e0cfa5f06da8f32027767637ad6e1ee982c2b447346923b9c10faab2dce591",
+    "artifacts/model/model_weights.json": "8126fd7e86c593c3122aff46b7d73a2a723c753db10ff7614c130a03f665fc9a",
+    "packages/analysis-core/normalization.mjs": "e608e7f162f463dd8f94574a7dc0115669f541f82fea2376a4fe1947cb23edad",
+    "packages/analysis-core/scoring.mjs": "51249e957b8ed722dadc8573b222590da4222823026aa7e1be75d95144d64c4e",
+    "packages/analysis-core/slicing.mjs": "3d8457f30fe4df8f0b3b72a3156f3bd3220f46b87f791b08fcbcb69ef7e309b2",
+    "packages/analysis-core/index.mjs": "5bcf59a7483c2e2a7c8c3b76cb19b37b215d6b187106d6771c5ad0bacf3b3e2a",
+    "reports/stage1-core-parity.json": "4f16c289ccad02c6e7467a5221211165b6c8374fe29eae17f16a52a7ab020bf7",
+    "reports/stage2-mcp-stdio.json": "5c5211c361fab3bfdb1e5e6363157dda2c903cffa959d882c33bfe9298ca8b9d",
+    "reports/stage3-analysis-client.json": "5e537fd3195f3dc63ab5fbc8da9ff43435979a4234d095598b2e5635b4838710",
+    "artifacts/model/export_manifest.json": "d8ca02b12045c27e49c22caf129c0f6d7c1ef4a7b226a221499f08261b909c45"
+  },
+  "verifier_sha256": "7eeaaebdb91e26e6a6bd0e2a564cc57bed629258bf7cd9ef5033d4d630747db4"
+}

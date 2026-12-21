@@ -1,0 +1,57 @@
+{
+  "status": "STAGE3_ANALYSIS_CLIENT_PASS",
+  "utc": "2026-11-25T01:40:31.919Z",
+  "transport": "stdio",
+  "node": "v26.13.1",
+  "child_pid_during_check": 7716,
+  "distinct_child_connections": 1,
+  "tools_list_messages": 1,
+  "tools_call_messages": 4,
+  "normal_fixture_calls": 2,
+  "ordered_candidates_per_fixture": 6,
+  "max_abs_diff_vs_stage2_core": 0,
+  "fault_injection": "Client verifier only: changed one real reply to a tool error, withheld one real reply.",
+  "error_statuses_checked": [
+    502,
+    504,
+    503
+  ],
+  "tool_timeout_ms": 15000,
+  "observed_timeout_ms": 15009,
+  "server_sha256": "f26c34d35a3bf9224c389aa5ef05f527086c52e3f116fd6927c83dca231334b3",
+  "backend_lock_sha256": "2c7b0665c4f0693202aa2ec15b9f808bad4b80c03678e20c7ffffd7e22f1031c",
+  "analysis_client_sha256": "4771f59a7c9c657626c94928c9d6bd8a24c166faf4bcf5a3f04c53a64941c564",
+  "traces": [
+    {
+      "requestId": "c25cd4b8-826b-427a-98a3-649e530af97b",
+      "server": "sevc-analysis",
+      "tool": "analyze_source",
+      "outcome": "ok",
+      "elapsedMs": 31
+    },
+    {
+      "requestId": "406a5f44-6fdb-45a9-9183-1a3fee8abc27",
+      "server": "sevc-analysis",
+      "tool": "analyze_source",
+      "outcome": "ok",
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "c52751b8-69af-4e5d-bf0a-0c3d5f5401d9",
+      "server": "sevc-analysis",
+      "tool": "analyze_source",
+      "outcome": "tool_error",
+      "elapsedMs": 12
+    },
+    {
+      "requestId": "1c34193a-c4b6-4fa4-92a2-dbd81e8951cc",
+      "server": "sevc-analysis",
+      "tool": "analyze_source",
+      "outcome": "timeout",
+      "elapsedMs": 15009
+    }
+  ],
+  "http_server_started": false,
+  "test_dataset_opened": false,
+  "stage3_http_parity": "pending"
+}

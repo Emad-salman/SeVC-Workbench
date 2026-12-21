@@ -1,0 +1,50 @@
+{
+  "status": "AUDIT_COMPLETE_PROVISIONAL_KEYS",
+  "retained_full_sequences": 163326,
+  "original_memberships_examined": 406272,
+  "distinct_source_paths": 24425,
+  "numeric_candidate_keys": 17997,
+  "cve_candidate_keys": 870,
+  "unresolved_paths": 0,
+  "memberships_with_unresolved_paths": 0,
+  "unresolved_examples": [],
+  "components_after_prefix_and_candidate_case_links": 5182,
+  "five_largest_components": [
+    {
+      "sequences": 70498,
+      "label_0": 56044,
+      "label_1": 14454,
+      "percent_of_retained": 43.16
+    },
+    {
+      "sequences": 7475,
+      "label_0": 7475,
+      "label_1": 0,
+      "percent_of_retained": 4.58
+    },
+    {
+      "sequences": 3538,
+      "label_0": 3525,
+      "label_1": 13,
+      "percent_of_retained": 2.17
+    },
+    {
+      "sequences": 3476,
+      "label_0": 3476,
+      "label_1": 0,
+      "percent_of_retained": 2.13
+    },
+    {
+      "sequences": 2633,
+      "label_0": 2584,
+      "label_1": 49,
+      "percent_of_retained": 1.61
+    }
+  ],
+  "split_created": false,
+  "case_rule": "Direct numeric or CVE folder/file only; other shapes unresolved.",
+  "members_sqlite_sha256": "8c8a2eefdb0a355354a03d41980ff2f5e4719be72891cbdc2fea11e8cc94493c",
+  "prefix_members_sqlite_sha256": "e0a38b4811e1aac1cd72cfc578c67d93a10e1b668b71cfb2e4edb187b4a2afda",
+  "path_inventory_sha256": "b8d6af3b8e04c2df322523b62aff3f4b25a1eda526650252d108b1c61dbf1978",
+  "runner_sha256": "f0cb3a7ba00b6cb704046a325ca09987a784592277ffc3a3075d9f8bc925603c"
+}

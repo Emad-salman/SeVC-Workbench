@@ -1,0 +1,140 @@
+{
+  "status": "DIAGNOSTIC_ONLY",
+  "stage4b_passed": false,
+  "owner": "Emad-salman",
+  "repo": "sevc-mcp-demo",
+  "pinned_commit": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+  "executable_sha256": "69f1ad367f0404e6e193520b18821f49e7d6eb4a3dfad8288cc6b12ca826a3e4",
+  "discovery_sha256": "ba55c29b4441eca27f34ae772a870a167f908aaa3abef88219799d70d32be32f",
+  "calls": [
+    {
+      "tool": "get_repository_tree",
+      "tree_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+      "recursive": true
+    },
+    {
+      "tool": "get_repository_tree",
+      "tree_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+      "recursive": false
+    },
+    {
+      "tool": "get_repository_tree",
+      "tree_sha": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+      "recursive": false
+    }
+  ],
+  "git_version": "git version 2.56.1.windows.1",
+  "recursive": {
+    "requested": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+    "recursive": true,
+    "format": "content.text:JSON",
+    "returned_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+    "echoed_tree_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+    "truncated": false,
+    "declared_count": 3,
+    "returned_count": 3,
+    "root_count": 2,
+    "nested_count": 1,
+    "root_entries_in_server_order": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9bbfb277c7b24b2e4e66b4b62f55e5dab73d6483"
+      },
+      {
+        "path": "fixtures",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "53c19ebb651459ff6974197ff15ad0c799f66fa2"
+      }
+    ],
+    "js": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "native_git": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "serialized_bytes": 72,
+    "git_sort_order": [
+      "README.md",
+      "fixtures"
+    ],
+    "returned_equals_commit": true,
+    "returned_equals_native": false,
+    "js_equals_native": true
+  },
+  "nonrecursive": {
+    "requested": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+    "recursive": false,
+    "format": "content.text:JSON",
+    "returned_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+    "echoed_tree_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+    "truncated": false,
+    "declared_count": 2,
+    "returned_count": 2,
+    "root_count": 2,
+    "nested_count": 0,
+    "root_entries_in_server_order": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9bbfb277c7b24b2e4e66b4b62f55e5dab73d6483"
+      },
+      {
+        "path": "fixtures",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "53c19ebb651459ff6974197ff15ad0c799f66fa2"
+      }
+    ],
+    "js": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "native_git": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "serialized_bytes": 72,
+    "git_sort_order": [
+      "README.md",
+      "fixtures"
+    ],
+    "returned_equals_commit": true,
+    "returned_equals_native": false,
+    "js_equals_native": true
+  },
+  "root_differences": [],
+  "same_server_root_order": true,
+  "reported_shas_match": true,
+  "finding": "SAME_ROOT_ENTRIES_AND_NATIVE_HASH_BUT_REPORTED_SHA_DIFFERS",
+  "by_computed_id": {
+    "requested": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "recursive": false,
+    "format": "content.text:JSON",
+    "returned_sha": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "echoed_tree_sha": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "truncated": false,
+    "declared_count": 2,
+    "returned_count": 2,
+    "root_count": 2,
+    "nested_count": 0,
+    "root_entries_in_server_order": [
+      {
+        "path": "README.md",
+        "mode": "100644",
+        "type": "blob",
+        "sha": "9bbfb277c7b24b2e4e66b4b62f55e5dab73d6483"
+      },
+      {
+        "path": "fixtures",
+        "mode": "040000",
+        "type": "tree",
+        "sha": "53c19ebb651459ff6974197ff15ad0c799f66fa2"
+      }
+    ],
+    "js": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "native_git": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+    "serialized_bytes": 72,
+    "git_sort_order": [
+      "README.md",
+      "fixtures"
+    ],
+    "returned_equals_commit": false,
+    "returned_equals_native": true,
+    "js_equals_native": true
+  },
+  "computed_tree_confirmed_by_id": true
+}

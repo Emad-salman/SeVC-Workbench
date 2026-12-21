@@ -1,0 +1,37 @@
+{
+  "status": "PRETEST_PASS",
+  "epoch": 10,
+  "threshold": 0.65,
+  "checkpoint": "runs/sevc_bigru_full_seed7/best.pt",
+  "checkpoint_sha256": "b7c94816b510e66658414147450732e15c36e4f6c67750f915bb898c0c4992a5",
+  "config_sha256": "76e4569d9add59af434d767d66faf795e5805a69605eca78940013e65787dca2",
+  "history_sha256": "fdaf53f64c229dae4b3e9b409289737305e26989db54d7bfc1f6d18201460d0e",
+  "preparation_checksum_list_sha256": "708fbd773cee99f33a1f979ff3fa5e48be11cdfca4d8f50d2b75109f386665ea",
+  "vocab_sha256": "0485b64c6ff4a9b9e9def116d65c4dd6252e95cad7f5836a33fbc3633faa794b",
+  "expected_test_hashes_from_preparation_list": {
+    "test_tokens.jsonl.gz": "8ecd53bdee2bde296026153ce7a6f497636e8d09c6ef0f43b5a8001da1c236be",
+    "test_manifest.jsonl.gz": "c73a6e77ce06921ebb77fa1d8159c113036eabc4f48f8c0a1a98bf82f4b33315"
+  },
+  "validation_rows": 12577,
+  "validation_confusion_matrix": [
+    [
+      9880,
+      241
+    ],
+    [
+      335,
+      2121
+    ]
+  ],
+  "validation_weighted_bce": 0.27261596754367473,
+  "validation_metrics": {
+    "accuracy": 0.9542021149717739,
+    "precision": 0.8979678238780694,
+    "recall": 0.863599348534202,
+    "f1": 0.8804483188044832
+  },
+  "prediction_rule": "sigmoid(logit) >= frozen threshold",
+  "primary_metric": "label-1 F1",
+  "test_opened": false,
+  "test_evaluated": false
+}

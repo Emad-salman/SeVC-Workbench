@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "gpu": "NVIDIA GeForce RTX 3060",
+  "precision": "FP32",
+  "trainable_parameters": 76977,
+  "train_n": 512,
+  "train_positive": 94,
+  "validation_n": 256,
+  "validation_positive": 58,
+  "train_pos_weight": 2.029853527600317,
+  "optimizer_updates": 8,
+  "mean_train_weighted_bce": 0.7921835333108902,
+  "validation_weighted_bce": 0.8071590065956116,
+  "training_seconds": 10.842036399997596,
+  "training_examples_per_second": 47.22360090952227,
+  "peak_allocated_gib": 0.18424177169799805,
+  "peak_reserved_gib": 0.318359375,
+  "parity_max_abs": {
+    "cpu_gpu_logits": 5.960464477539063e-08,
+    "cpu_gpu_pooled_features": 1.1920928955078125e-07,
+    "pool_vs_unpadded_cpu_oracle": 1.4901161193847656e-07,
+    "gpu_alone_vs_batch_logits": 2.9802322387695312e-08,
+    "gpu_alone_vs_batch_pool": 1.4901161193847656e-07,
+    "weighted_bce": 0.0,
+    "largest_gradient_difference": 5.960464477539063e-08
+  },
+  "threshold_selected": false,
+  "checkpoint_saved": false,
+  "test_opened": false
+}

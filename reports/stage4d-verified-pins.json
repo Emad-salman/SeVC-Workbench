@@ -1,0 +1,36 @@
+{
+  "status": "STAGE4D_PIN_ENROLLMENT_PASS",
+  "version": 1,
+  "verified_utc": "2026-11-26T13:22:08.405Z",
+  "owner": "Emad-salman",
+  "repo": "sevc-mcp-demo",
+  "branch": "main",
+  "pins": [
+    {
+      "commitSha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+      "rootTreeSha": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60"
+    },
+    {
+      "commitSha": "06341085e889e5bcffaf56418256c1f9f1f26fec",
+      "rootTreeSha": "dfc316c97d111102d5ac18c1289f83de07bcf1a4"
+    }
+  ],
+  "evidence": {
+    "method": "Authenticated repository-scoped tree searches with opposite-commit controls",
+    "raw_commit_objects_verified": false,
+    "stage4b_receipt_sha256": "b876e30eb2099e4161f5df12a68b33e9661ad8059431db4f57a7453386d40e8d",
+    "stage4c_receipt_sha256": "6a128b0979fd15d184c61e205219209bd626964295bcaf184fd1d10b50c5831e",
+    "github_mcp_version": "v2.3.0",
+    "executable_sha256": "69f1ad367f0404e6e193520b18821f49e7d6eb4a3dfad8288cc6b12ca826a3e4",
+    "verifier_tool": "search_commits",
+    "search_calls": 2
+  },
+  "production_tools": [
+    "get_file_contents",
+    "get_repository_tree",
+    "list_branches"
+  ],
+  "snapshot_store_modified": false,
+  "sevc_started": false,
+  "test_opened": false
+}

@@ -1,0 +1,316 @@
+{
+  "after_exact_dedup": 163326,
+  "ambiguous_cases": 0,
+  "before_encoded_quarantine": 125768,
+  "earlier_case_plus_prefix_largest_component": {
+    "label_0": 56044,
+    "label_1": 14454,
+    "percent_of_retained": 43.16,
+    "sequences": 70498
+  },
+  "encoded_overlap_before_quarantine": {
+    "test": {
+      "distinct_overlapping_inputs": 0,
+      "quarantined_rows": 0
+    },
+    "train": {
+      "distinct_overlapping_inputs": 0,
+      "quarantined_rows": 0
+    },
+    "validation": {
+      "distinct_overlapping_inputs": 0,
+      "quarantined_rows": 0
+    }
+  },
+  "exact_full_groups": 165357,
+  "families_with_final_samples": 2999,
+  "final_label_0": 101206,
+  "final_label_1": 24562,
+  "final_retained": 125768,
+  "frozen_exact_buckets": {
+    "conflicting_label_duplicates": {
+      "cross_category_groups": 1009,
+      "cross_source_path_groups": 1360,
+      "groups": 2031,
+      "label_0": 7686,
+      "label_1": 6669,
+      "rows": 14355
+    },
+    "same_label_duplicates": {
+      "cross_category_groups": 35389,
+      "cross_source_path_groups": 38864,
+      "groups": 82732,
+      "label_0": 290440,
+      "label_1": 35238,
+      "rows": 325678
+    },
+    "singletons": {
+      "cross_category_groups": 0,
+      "cross_source_path_groups": 0,
+      "groups": 80594,
+      "label_0": 66106,
+      "label_1": 14488,
+      "rows": 80594
+    }
+  },
+  "full_conflict_groups": 2031,
+  "hard_overlap_counts": {
+    "train:test": {
+      "case": 0,
+      "encoded_input": 0,
+      "family": 0,
+      "full_token_sha256": 0,
+      "group_id": 0,
+      "source_path": 0,
+      "visible_prefix": 0
+    },
+    "train:validation": {
+      "case": 0,
+      "encoded_input": 0,
+      "family": 0,
+      "full_token_sha256": 0,
+      "group_id": 0,
+      "source_path": 0,
+      "visible_prefix": 0
+    },
+    "validation:test": {
+      "case": 0,
+      "encoded_input": 0,
+      "family": 0,
+      "full_token_sha256": 0,
+      "group_id": 0,
+      "source_path": 0,
+      "visible_prefix": 0
+    }
+  },
+  "identity_families_before_filtering": 3281,
+  "largest_retained_family_size": 7444,
+  "limitations": [
+    "Only supported case/family relations are protected; similarity and generic boilerplate are not proof of common lineage.",
+    "Quarantine changes the evaluation population. Results apply to the reported retained distribution.",
+    "Hard encoded novelty is enforced relative to earlier splits. Novel-input Test is not an unbiased estimate for all released slices.",
+    "The bounded near-match screen is descriptive, not an exhaustive clone detector."
+  ],
+  "mixed_label_encoded_groups_within_final_splits": {
+    "test": 15,
+    "train": 150,
+    "validation": 31
+  },
+  "original_rows_in_full_conflicts": 14355,
+  "prefix_audit_before_quarantine": {
+    "mixed_label_collision": {
+      "full_sequences": 3371,
+      "label_0": 1991,
+      "label_1": 1380,
+      "prefix_groups": 320
+    },
+    "same_label_collision": {
+      "full_sequences": 53046,
+      "label_0": 49941,
+      "label_1": 3105,
+      "prefix_groups": 6384
+    },
+    "singleton": {
+      "full_sequences": 106909,
+      "label_0": 84331,
+      "label_1": 22578,
+      "prefix_groups": 106909
+    }
+  },
+  "quarantine_after_exact_dedup": {
+    "ambiguous_CVE_metadata": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 0,
+        "Arithmetic expression": 0,
+        "Array usage": 0,
+        "Pointer usage": 0
+      },
+      "full_sequences": 0,
+      "label_0": 0,
+      "label_1": 0,
+      "original_member_rows": 0,
+      "representative_category": {
+        "API function call": 0,
+        "Arithmetic expression": 0,
+        "Array usage": 0,
+        "Pointer usage": 0
+      }
+    },
+    "encoded_overlap_test": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 0,
+        "Arithmetic expression": 0,
+        "Array usage": 0,
+        "Pointer usage": 0
+      },
+      "full_sequences": 0,
+      "label_0": 0,
+      "label_1": 0,
+      "original_member_rows": 0,
+      "representative_category": {
+        "API function call": 0,
+        "Arithmetic expression": 0,
+        "Array usage": 0,
+        "Pointer usage": 0
+      }
+    },
+    "encoded_overlap_validation": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 0,
+        "Arithmetic expression": 0,
+        "Array usage": 0,
+        "Pointer usage": 0
+      },
+      "full_sequences": 0,
+      "label_0": 0,
+      "label_1": 0,
+      "original_member_rows": 0,
+      "representative_category": {
+        "API function call": 0,
+        "Arithmetic expression": 0,
+        "Array usage": 0,
+        "Pointer usage": 0
+      }
+    },
+    "full_sequence_shared_across_families": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 5431,
+        "Arithmetic expression": 1513,
+        "Array usage": 2469,
+        "Pointer usage": 28818
+      },
+      "full_sequences": 31834,
+      "label_0": 30893,
+      "label_1": 941,
+      "original_member_rows": 181186,
+      "representative_category": {
+        "API function call": 5431,
+        "Arithmetic expression": 1021,
+        "Array usage": 1685,
+        "Pointer usage": 23697
+      }
+    },
+    "visible_prefix_shared_across_families": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 1771,
+        "Arithmetic expression": 1058,
+        "Array usage": 652,
+        "Pointer usage": 3615
+      },
+      "full_sequences": 5724,
+      "label_0": 4164,
+      "label_1": 1560,
+      "original_member_rows": 8409,
+      "representative_category": {
+        "API function call": 1771,
+        "Arithmetic expression": 740,
+        "Array usage": 401,
+        "Pointer usage": 2812
+      }
+    }
+  },
+  "raw_member_rows": 420627,
+  "restricted_near_duplicate_audit": {
+    "candidate_pairs_skipped": 16575,
+    "checked_cross_split_candidate_pairs": 7602,
+    "confirmed_cross_split_one_substitution_pairs": {
+      "train:test": 590,
+      "train:validation": 570,
+      "validation:test": 91
+    },
+    "eligible_distinct_prefixes": 92440,
+    "oversized_mixed_buckets_skipped": 5,
+    "scope": "distinct visible prefixes of equal length >=20, exactly one substitution anywhere; match a common half, verify the other half; skip mixed-split buckets above 64 distinct prefixes; descriptive only"
+  },
+  "same_label_redundant_original_rows": 242946,
+  "source_cases": 18867,
+  "split_counts": {
+    "test": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 3091,
+        "Arithmetic expression": 741,
+        "Array usage": 2488,
+        "Pointer usage": 10307
+      },
+      "before_encoded_check": 12577,
+      "cases": 1387,
+      "distinct_encoded_inputs": 9126,
+      "distinct_prefixes": 9126,
+      "families": 299,
+      "fraction_of_final": 0.100002,
+      "label_0": 10121,
+      "label_1": 2456,
+      "representative_category": {
+        "API function call": 3091,
+        "Arithmetic expression": 596,
+        "Array usage": 1495,
+        "Pointer usage": 7395
+      },
+      "rows": 12577,
+      "source_paths": 1746,
+      "truncated_rows": 4422
+    },
+    "train": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 23327,
+        "Arithmetic expression": 5749,
+        "Array usage": 16401,
+        "Pointer usage": 82784
+      },
+      "before_encoded_check": 100614,
+      "cases": 10846,
+      "distinct_encoded_inputs": 74713,
+      "distinct_prefixes": 74751,
+      "families": 2401,
+      "fraction_of_final": 0.799997,
+      "label_0": 80964,
+      "label_1": 19650,
+      "representative_category": {
+        "API function call": 23327,
+        "Arithmetic expression": 5308,
+        "Array usage": 9934,
+        "Pointer usage": 62045
+      },
+      "rows": 100614,
+      "source_paths": 13439,
+      "token_count": 13226683,
+      "truncated_rows": 37277,
+      "unknown_token_count": 257,
+      "unknown_token_fraction": 1.94304195541694e-05
+    },
+    "validation": {
+      "any_membership_category_nonexclusive": {
+        "API function call": 2755,
+        "Arithmetic expression": 396,
+        "Array usage": 2041,
+        "Pointer usage": 10802
+      },
+      "before_encoded_check": 12577,
+      "cases": 1415,
+      "distinct_encoded_inputs": 9233,
+      "distinct_prefixes": 9233,
+      "families": 299,
+      "fraction_of_final": 0.100002,
+      "label_0": 10121,
+      "label_1": 2456,
+      "representative_category": {
+        "API function call": 2755,
+        "Arithmetic expression": 362,
+        "Array usage": 1181,
+        "Pointer usage": 8279
+      },
+      "rows": 12577,
+      "source_paths": 1760,
+      "token_count": 1655827,
+      "truncated_rows": 4673,
+      "unknown_token_count": 745,
+      "unknown_token_fraction": 0.00044992623021607934
+    }
+  },
+  "status": "PASS",
+  "test_evaluated": false,
+  "train_distinct_source_tokens": 876,
+  "train_pos_weight_sqrt_n0_over_n1": 2.029853527600317,
+  "train_vocab_with_reserved": 689,
+  "trained": false
+}

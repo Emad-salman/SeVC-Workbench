@@ -1,0 +1,68 @@
+{
+  "status": "STAGE4B_PRIVATE_ACCESS_PASS",
+  "verified_utc": "2026-11-26T12:41:08.238Z",
+  "repository": "Emad-salman/sevc-mcp-demo",
+  "branch": "main",
+  "commit_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+  "root_tree_sha": "ce6bc034ab73ce7f1fff769f49dfada9dde98a60",
+  "fixtures_tree_sha": "53c19ebb651459ff6974197ff15ad0c799f66fa2",
+  "path": "fixtures/array_sum.c",
+  "blob_sha": "5830c33d448e578dfd2f73e57ca097d459d33e69",
+  "source_bytes": 203,
+  "source_sha256": "1f9fed03ca67926ffd236f75c519f5f8e6634b4dd34ae5148ea9fa663f2dcec6",
+  "exact_fixture_bytes_matched": true,
+  "commit_to_root_evidence": "repo-scoped tree search: root returned pin; fixtures subtree did not",
+  "commit_addressed_tree_response_sha": "a0374c321feada71c23da75cc5acfcf51e99aa04",
+  "raw_commit_object_verified": false,
+  "root_recomputed_and_native_git_confirmed": true,
+  "subtree_and_blob_recomputed": true,
+  "executable_sha256": "69f1ad367f0404e6e193520b18821f49e7d6eb4a3dfad8288cc6b12ca826a3e4",
+  "discovery_sha256": "ba55c29b4441eca27f34ae772a870a167f908aaa3abef88219799d70d32be32f",
+  "root_diagnostic_sha256": "9fff91d23c25984b8caa1150fc9e12e73773cb44904c213854bb5fcb9522be39",
+  "github_mcp_version": "v2.3.0",
+  "production_tools": [
+    "get_file_contents",
+    "get_repository_tree",
+    "list_branches"
+  ],
+  "verification_only_tool": "search_commits",
+  "tool_calls": [
+    "list_branches",
+    "search_commits",
+    "search_commits",
+    "get_repository_tree",
+    "get_file_contents"
+  ],
+  "response_formats": [
+    {
+      "tool": "list_branches",
+      "structured": false,
+      "used": "content.text:JSON"
+    },
+    {
+      "tool": "search_commits",
+      "structured": false,
+      "used": "content.text:JSON"
+    },
+    {
+      "tool": "search_commits",
+      "structured": false,
+      "used": "content.text:JSON"
+    },
+    {
+      "tool": "get_repository_tree",
+      "structured": false,
+      "used": "content.text:JSON"
+    },
+    {
+      "tool": "get_file_contents",
+      "structured": false,
+      "used": [
+        "content:resource.text:utf8"
+      ]
+    }
+  ],
+  "read_only": true,
+  "source_executed": false,
+  "test_dataset_opened": false
+}

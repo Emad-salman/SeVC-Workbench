@@ -1,0 +1,43 @@
+{
+  "status": "PASS",
+  "input_file": "stage4_normalized.jsonl.gz",
+  "input_sha256": "7fe40b04b6ae07044ba727a397ceeb7f66d8b28d529b52c35326e5e0815a39b4",
+  "runner_sha256": "ee1e79556deaea47881c4ce7e02c75c2ae8726e8f8de5de83d8d31c45e16d01e",
+  "grouping_rule": "Exact equality of full ordered normalized token arrays across all categories",
+  "input_rows": 420627,
+  "unique_full_sequences": 165357,
+  "buckets": {
+    "singletons": {
+      "groups": 80594,
+      "rows": 80594,
+      "label_0": 66106,
+      "label_1": 14488,
+      "cross_category_groups": 0,
+      "cross_source_path_groups": 0
+    },
+    "same_label_duplicates": {
+      "groups": 82732,
+      "rows": 325678,
+      "label_0": 290440,
+      "label_1": 35238,
+      "cross_category_groups": 35389,
+      "cross_source_path_groups": 38864
+    },
+    "conflicting_label_duplicates": {
+      "groups": 2031,
+      "rows": 14355,
+      "label_0": 7686,
+      "label_1": 6669,
+      "cross_category_groups": 1009,
+      "cross_source_path_groups": 1360
+    }
+  },
+  "projection_only": {
+    "same_label_redundant_rows": 242946,
+    "all_rows_in_conflicting_groups": 14355,
+    "would_retain_label_0": 136263,
+    "would_retain_label_1": 27063,
+    "would_retain_total": 163326
+  },
+  "rows_removed_by_this_audit": 0
+}

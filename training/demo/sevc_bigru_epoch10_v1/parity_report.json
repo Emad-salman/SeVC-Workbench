@@ -1,0 +1,355 @@
+{
+  "status": "INTEGRATION_PARITY_PASS",
+  "scope": "Fixed fixtures in Node.js V8 running the HTML inline script; visual browser layout not tested.",
+  "utc": "2026-11-22T20:44:29.944828+00:00",
+  "epoch": 10,
+  "threshold": 0.65,
+  "pinned_original_html_sha256": "b4d29ee3777fdc9804ec0d36efb42b272d6e11ba2c1b4f1775eeb950ad21b208",
+  "template_sha256": "79a6cfa5f4dd3351b231cce8e9384edb5444bbb16ae20b59c15173e244962903",
+  "export_sha256": "8126fd7e86c593c3122aff46b7d73a2a723c753db10ff7614c130a03f665fc9a",
+  "integrated_html_sha256": "d97bb7082f67e1ed40e08477bf2ef5da3f48a64643ce6d2fd0e2eea1ee72cd33",
+  "checkpoint_sha256": "b7c94816b510e66658414147450732e15c36e4f6c67750f915bb898c0c4992a5",
+  "official_metrics_sha256": "691be1a8407260176a5104500b50b6330c0712b66545337d81e4b202760cd81f",
+  "api_sha256": "4a09357e0653227aa9bfc2614570f5a4ee0f16e5114ee7ab11fb0f5a94501521",
+  "normalizer_sha256": "c8170c59dcc7e9294be5c824ea58719e171c3c25c135d3465663a4ae121e7242",
+  "node_driver_sha256": "0cf3d4231b8ab48ff0ca1f53928a786f16d84d50994a98b29a393a7df212ac95",
+  "integration_script_sha256": "53827054c97bdc9152ab99b5fdd1655dda8744d9cb5f8e859a8f4e7494740bed",
+  "pilot_source_sha256": "e45059d43319dc17a818272cd5ca38779a590db3e923c547a4d1c9b58a9f4267",
+  "python": "3.12.10",
+  "torch": "2.6.0+cu124",
+  "node": "v26.13.1",
+  "python_device": "CPU/FP32",
+  "fixtures": 13,
+  "ui_programs": 1,
+  "ui_slices": 6,
+  "ui_category_counts": {
+    "AU": 3,
+    "FC": 1,
+    "PU": 1,
+    "AE": 1
+  },
+  "empty_policy": "score 0, not flagged; GRU not called",
+  "score_abs_tolerance": 1e-05,
+  "max_abs_score_diff": 8.634491877046457e-08,
+  "all_verdicts_match": true,
+  "full_normalized_tokens_and_visible_ids_match": true,
+  "threshold_probe_below_equal_above": [
+    false,
+    true,
+    true
+  ],
+  "final_test_reopened": false,
+  "fixture_inputs": {
+    "slices": [
+      {
+        "name": "single",
+        "lines": [
+          "return;"
+        ]
+      },
+      {
+        "name": "rename_a",
+        "lines": [
+          "int prior_bad = 80;",
+          "return prior_bad;"
+        ]
+      },
+      {
+        "name": "rename_b",
+        "lines": [
+          "int item = 80;",
+          "return item;"
+        ]
+      },
+      {
+        "name": "guarded_array",
+        "lines": [
+          "int a[2] = {0,1};",
+          "if (i < 2) return a[i];"
+        ]
+      },
+      {
+        "name": "pointer",
+        "lines": [
+          "const int *p = &value;",
+          "if (p != NULL) return *p;"
+        ]
+      },
+      {
+        "name": "api_and_call",
+        "lines": [
+          "char a[8];",
+          "memset(a, 0, sizeof(a));",
+          "return mylength(a);"
+        ]
+      },
+      {
+        "name": "wildcard",
+        "lines": [
+          "CreateFileFixtureName();"
+        ]
+      },
+      {
+        "name": "string_and_comment",
+        "lines": [
+          "const char *label = \"sample // string\"; // ignored",
+          "int z = 250;"
+        ]
+      },
+      {
+        "name": "prototype_names",
+        "lines": [
+          "int __proto__ = 1;",
+          "return __proto__ + constructor;"
+        ]
+      },
+      {
+        "name": "unknown_numeric",
+        "lines": [
+          "return 9384716250391746205;"
+        ]
+      },
+      {
+        "name": "exactly_200",
+        "lines": [
+          "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 +"
+        ]
+      },
+      {
+        "name": "over_200",
+        "lines": [
+          "1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 +",
+          "return 987654321;"
+        ]
+      },
+      {
+        "name": "empty",
+        "lines": [
+          "; { } // empty"
+        ]
+      }
+    ],
+    "program": [
+      "int read_first(const int *data, unsigned count) {",
+      "    int local[2] = {0,0};",
+      "    int zero = 0;",
+      "    memcpy(local, &zero, sizeof(zero));",
+      "    if (count > 0 && data != NULL) {",
+      "        local[0] = *data;",
+      "    }",
+      "    return local[0] + 1;",
+      "}"
+    ]
+  },
+  "scores": [
+    {
+      "name": "single",
+      "category": null,
+      "tokens": 1,
+      "visible_ids": 1,
+      "unk_count": 0,
+      "python_score": 0.2560219466686249,
+      "javascript_score": 0.2560219253762942,
+      "abs_diff": 2.1292330676381255e-08,
+      "flag": false
+    },
+    {
+      "name": "rename_a",
+      "category": null,
+      "tokens": 6,
+      "visible_ids": 6,
+      "unk_count": 0,
+      "python_score": 0.08772329241037369,
+      "javascript_score": 0.08772327419311286,
+      "abs_diff": 1.8217260824848758e-08,
+      "flag": false
+    },
+    {
+      "name": "rename_b",
+      "category": null,
+      "tokens": 6,
+      "visible_ids": 6,
+      "unk_count": 0,
+      "python_score": 0.08772329241037369,
+      "javascript_score": 0.08772327419311286,
+      "abs_diff": 1.8217260824848758e-08,
+      "flag": false
+    },
+    {
+      "name": "guarded_array",
+      "category": null,
+      "tokens": 20,
+      "visible_ids": 20,
+      "unk_count": 0,
+      "python_score": 0.2432127445936203,
+      "javascript_score": 0.24321278012403816,
+      "abs_diff": 3.553041785786526e-08,
+      "flag": false
+    },
+    {
+      "name": "pointer",
+      "category": null,
+      "tokens": 16,
+      "visible_ids": 16,
+      "unk_count": 0,
+      "python_score": 0.04791712388396263,
+      "javascript_score": 0.04791711193676306,
+      "abs_diff": 1.194719956992829e-08,
+      "flag": false
+    },
+    {
+      "name": "api_and_call",
+      "category": null,
+      "tokens": 21,
+      "visible_ids": 21,
+      "unk_count": 0,
+      "python_score": 0.14898201823234558,
+      "javascript_score": 0.14898194647788038,
+      "abs_diff": 7.175446520291118e-08,
+      "flag": false
+    },
+    {
+      "name": "wildcard",
+      "category": null,
+      "tokens": 3,
+      "visible_ids": 3,
+      "unk_count": 1,
+      "python_score": 0.005158546380698681,
+      "javascript_score": 0.0051585424073135044,
+      "abs_diff": 3.97338517643675e-09,
+      "flag": false
+    },
+    {
+      "name": "string_and_comment",
+      "category": null,
+      "tokens": 10,
+      "visible_ids": 10,
+      "unk_count": 0,
+      "python_score": 0.08003099262714386,
+      "javascript_score": 0.08003102344831653,
+      "abs_diff": 3.082117266961504e-08,
+      "flag": false
+    },
+    {
+      "name": "prototype_names",
+      "category": null,
+      "tokens": 8,
+      "visible_ids": 8,
+      "unk_count": 0,
+      "python_score": 0.1727723330259323,
+      "javascript_score": 0.17277231113208022,
+      "abs_diff": 2.1893852092391697e-08,
+      "flag": false
+    },
+    {
+      "name": "unknown_numeric",
+      "category": null,
+      "tokens": 2,
+      "visible_ids": 2,
+      "unk_count": 1,
+      "python_score": 0.15354792773723602,
+      "javascript_score": 0.1535479413540514,
+      "abs_diff": 1.3616815369710267e-08,
+      "flag": false
+    },
+    {
+      "name": "exactly_200",
+      "category": null,
+      "tokens": 200,
+      "visible_ids": 200,
+      "unk_count": 0,
+      "python_score": 0.7901455760002136,
+      "javascript_score": 0.7901456623451324,
+      "abs_diff": 8.634491877046457e-08,
+      "flag": true
+    },
+    {
+      "name": "over_200",
+      "category": null,
+      "tokens": 202,
+      "visible_ids": 200,
+      "unk_count": 0,
+      "python_score": 0.7901455760002136,
+      "javascript_score": 0.7901456623451324,
+      "abs_diff": 8.634491877046457e-08,
+      "flag": true
+    },
+    {
+      "name": "empty",
+      "category": null,
+      "tokens": 0,
+      "visible_ids": 0,
+      "unk_count": 0,
+      "python_score": 0.0,
+      "javascript_score": 0,
+      "abs_diff": 0.0,
+      "flag": false
+    },
+    {
+      "name": "ui_1_AU",
+      "category": "AU",
+      "tokens": 45,
+      "visible_ids": 45,
+      "unk_count": 0,
+      "python_score": 0.054025765508413315,
+      "javascript_score": 0.05402571098872255,
+      "abs_diff": 5.451969076197827e-08,
+      "flag": false
+    },
+    {
+      "name": "ui_2_FC",
+      "category": "FC",
+      "tokens": 49,
+      "visible_ids": 49,
+      "unk_count": 0,
+      "python_score": 0.11276799440383911,
+      "javascript_score": 0.11276794660811208,
+      "abs_diff": 4.779572702895418e-08,
+      "flag": false
+    },
+    {
+      "name": "ui_3_AU",
+      "category": "AU",
+      "tokens": 60,
+      "visible_ids": 60,
+      "unk_count": 0,
+      "python_score": 0.020267128944396973,
+      "javascript_score": 0.02026710884745345,
+      "abs_diff": 2.0096943522535105e-08,
+      "flag": false
+    },
+    {
+      "name": "ui_4_PU",
+      "category": "PU",
+      "tokens": 60,
+      "visible_ids": 60,
+      "unk_count": 0,
+      "python_score": 0.020267128944396973,
+      "javascript_score": 0.02026710884745345,
+      "abs_diff": 2.0096943522535105e-08,
+      "flag": false
+    },
+    {
+      "name": "ui_5_AU",
+      "category": "AU",
+      "tokens": 60,
+      "visible_ids": 60,
+      "unk_count": 0,
+      "python_score": 0.020267128944396973,
+      "javascript_score": 0.02026710884745345,
+      "abs_diff": 2.0096943522535105e-08,
+      "flag": false
+    },
+    {
+      "name": "ui_6_AE",
+      "category": "AE",
+      "tokens": 60,
+      "visible_ids": 60,
+      "unk_count": 0,
+      "python_score": 0.020267128944396973,
+      "javascript_score": 0.02026710884745345,
+      "abs_diff": 2.0096943522535105e-08,
+      "flag": false
+    }
+  ]
+}

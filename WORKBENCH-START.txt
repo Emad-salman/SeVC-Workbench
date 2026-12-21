@@ -1,0 +1,28 @@
+SeVC Workbench | Team startup
+=============================
+Run from the SeVC_MCP project folder on the prepared Windows PC. Node, the pinned
+dependencies, the official GitHub executable, and the frozen artifacts must already
+be installed. This is a local presentation release, not an Internet deployment.
+
+Open without GitHub:     .\Start-SeVC.ps1 -Mode Local
+Open with GitHub:        .\Start-SeVC.ps1 -Mode GitHub
+One-time acceptance:    .\Start-SeVC.ps1 -Mode Accept
+URL: http://127.0.0.1:8766/       Stop: Ctrl+C in the launcher terminal.
+Close any previous preview before switching modes. Keep both loopback ports free.
+The GitHub prompt is masked. Never paste a token into the browser or command line.
+No installer, test, or repo read runs on normal application startup beyond service
+connection/discovery. Select a file and press Analyze to review it.
+
+Presentation flow: show connections on Dashboard; analyze a local file; then
+select GitHub, open current main or an enrolled revision, enter fixtures and
+choose array_sum.c. Show the two real analysis events and compare the original
+slice lines with the token IDs. Copy a commit/blob/hash if needed. End on Model
+& Evaluation and explain why the slice metrics are not whole-file accuracy.
+Counters are in this tab's memory only. Refreshing resets the session. No
+persistent user source history. GitHub snapshots expire after 15 minutes.
+
+Acceptance uses two temporary owned sessions. It reads non-Test UI fixtures and
+saved aggregates only. It waits for a real 15-minute snapshot expiry and deliberately
+disconnects just its GitHub subprocess at the end to verify local fallback. It then
+shuts down both sessions. Each successful gate records an individual report under
+reports. Normal startup never performs this fault injection.

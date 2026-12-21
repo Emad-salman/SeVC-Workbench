@@ -1,0 +1,1 @@
+export const enrollment = {"repository":"Emad-salman/sevc-mcp-demo","branch":"main","pins":[{"commitSha":"a0374c321feada71c23da75cc5acfcf51e99aa04","rootTreeSha":"ce6bc034ab73ce7f1fff769f49dfada9dde98a60"},{"commitSha":"06341085e889e5bcffaf56418256c1f9f1f26fec","rootTreeSha":"dfc316c97d111102d5ac18c1289f83de07bcf1a4"}]} as const;

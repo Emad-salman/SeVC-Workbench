@@ -1,0 +1,48 @@
+{
+  "status": "PASS",
+  "rows": 420627,
+  "categories": {
+    "API function call": {
+      "rows": 64403,
+      "label_0": 50800,
+      "label_1": 13603,
+      "empty": 0,
+      "over_200": 14654,
+      "max_tokens": 969
+    },
+    "Arithmetic expression": {
+      "rows": 22154,
+      "label_0": 18679,
+      "label_1": 3475,
+      "empty": 0,
+      "over_200": 11916,
+      "max_tokens": 978
+    },
+    "Array usage": {
+      "rows": 42229,
+      "label_0": 31303,
+      "label_1": 10926,
+      "empty": 0,
+      "over_200": 11926,
+      "max_tokens": 966
+    },
+    "Pointer usage": {
+      "rows": 291841,
+      "label_0": 263450,
+      "label_1": 28391,
+      "empty": 0,
+      "over_200": 130949,
+      "max_tokens": 978
+    }
+  },
+  "empty_rows_retained": 0,
+  "rows_over_200_retained_in_full": 169445,
+  "deduplicated": false,
+  "truncated": false,
+  "parsed_sha256": "9069a61572581410b061a392e1e55f16adb03b4648124c62154f49a1b3666058",
+  "normalized_sha256": "7fe40b04b6ae07044ba727a397ceeb7f66d8b28d529b52c35326e5e0815a39b4",
+  "norm_py_sha256": "c8170c59dcc7e9294be5c824ea58719e171c3c25c135d3465663a4ae121e7242",
+  "api_list_sha256": "4a09357e0653227aa9bfc2614570f5a4ee0f16e5114ee7ab11fb0f5a94501521",
+  "parity_report_sha256": "ff6e0cc7f6755d8450e7b6036f8af4c788d051121520efda42daa87c08408306",
+  "runner_sha256": "689101133f5e03e3632dc8d8a497aab5028b8b1ff867bca1465df34e8e59d38d"
+}

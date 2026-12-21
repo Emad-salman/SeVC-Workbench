@@ -1,0 +1,9 @@
+{
+  "name": "sevc-local-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.4.0"
+  }
+}

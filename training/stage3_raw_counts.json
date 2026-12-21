@@ -1,0 +1,56 @@
+{
+  "source_manifest": "stage3_source_manifest.csv",
+  "counting_rule": "Nonempty blocks separated by a stripped line of exactly 30 hyphens; include pending block at EOF. Label from last nonblank line only.",
+  "categories": {
+    "API function call": {
+      "blocks": 64403,
+      "label_0": 50800,
+      "label_1": 13603,
+      "unexpected_last_line": 0,
+      "under_3_nonblank_lines": 0,
+      "empty_separators": 0,
+      "unterminated_final_block": 0,
+      "other_separator_like_lines": 0
+    },
+    "Arithmetic expression": {
+      "blocks": 22154,
+      "label_0": 18679,
+      "label_1": 3475,
+      "unexpected_last_line": 0,
+      "under_3_nonblank_lines": 0,
+      "empty_separators": 0,
+      "unterminated_final_block": 0,
+      "other_separator_like_lines": 0
+    },
+    "Array usage": {
+      "blocks": 42229,
+      "label_0": 31303,
+      "label_1": 10926,
+      "unexpected_last_line": 0,
+      "under_3_nonblank_lines": 0,
+      "empty_separators": 0,
+      "unterminated_final_block": 0,
+      "other_separator_like_lines": 0
+    },
+    "Pointer usage": {
+      "blocks": 291841,
+      "label_0": 263450,
+      "label_1": 28391,
+      "unexpected_last_line": 0,
+      "under_3_nonblank_lines": 0,
+      "empty_separators": 0,
+      "unterminated_final_block": 1,
+      "other_separator_like_lines": 0
+    }
+  },
+  "totals": {
+    "blocks": 420627,
+    "label_0": 364232,
+    "label_1": 56395,
+    "unexpected_last_line": 0,
+    "under_3_nonblank_lines": 0,
+    "empty_separators": 0,
+    "unterminated_final_block": 1,
+    "other_separator_like_lines": 0
+  }
+}

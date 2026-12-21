@@ -1,0 +1,306 @@
+{
+  "status": "PASS_ON_FIXTURES",
+  "norm_py_sha256": "c8170c59dcc7e9294be5c824ea58719e171c3c25c135d3465663a4ae121e7242",
+  "demo_sha256": "b4d29ee3777fdc9804ec0d36efb42b272d6e11ba2c1b4f1775eeb950ad21b208",
+  "api_list_sha256": "4a09357e0653227aa9bfc2614570f5a4ee0f16e5114ee7ab11fb0f5a94501521",
+  "browser": "msedge.exe",
+  "fixtures": {
+    "name_bad": [
+      "void CWE121_example_bad(void) {",
+      "int dataBadBuffer[8];",
+      "dataBadBuffer[2] = 1;",
+      "}"
+    ],
+    "name_neutral": [
+      "void example(void) {",
+      "int values[8];",
+      "values[2] = 1;",
+      "}"
+    ],
+    "api_and_custom_calls": [
+      "memcpy(dst, src, 8);",
+      "helper(dst); helper(src);"
+    ],
+    "operators_and_numbers": [
+      "if (p != NULL && i < 80) p[i++] = 250;"
+    ],
+    "string_and_comment": [
+      "logmsg(\"a//b\"); // trailingComment",
+      "return 1;"
+    ],
+    "wide_string": [
+      "wprintf(L\"%ls\\n\", name);"
+    ],
+    "character_and_block_comment": [
+      "char c = '/'; /* marker */",
+      "return c;"
+    ],
+    "empty_after_cleanup": [
+      "// only a comment",
+      "; { }"
+    ],
+    "wildcard_api": [
+      "Stage4ProbeRC6Stage4Probe(value);"
+    ]
+  },
+  "results": {
+    "name_bad": {
+      "status": "MATCH",
+      "python": [
+        "void",
+        "FUN1",
+        "(",
+        "void",
+        ")",
+        "int",
+        "VAR1",
+        "[",
+        "8",
+        "]",
+        "VAR1",
+        "[",
+        "2",
+        "]",
+        "=",
+        "1"
+      ],
+      "javascript": [
+        "void",
+        "FUN1",
+        "(",
+        "void",
+        ")",
+        "int",
+        "VAR1",
+        "[",
+        "8",
+        "]",
+        "VAR1",
+        "[",
+        "2",
+        "]",
+        "=",
+        "1"
+      ]
+    },
+    "name_neutral": {
+      "status": "MATCH",
+      "python": [
+        "void",
+        "FUN1",
+        "(",
+        "void",
+        ")",
+        "int",
+        "VAR1",
+        "[",
+        "8",
+        "]",
+        "VAR1",
+        "[",
+        "2",
+        "]",
+        "=",
+        "1"
+      ],
+      "javascript": [
+        "void",
+        "FUN1",
+        "(",
+        "void",
+        ")",
+        "int",
+        "VAR1",
+        "[",
+        "8",
+        "]",
+        "VAR1",
+        "[",
+        "2",
+        "]",
+        "=",
+        "1"
+      ]
+    },
+    "api_and_custom_calls": {
+      "status": "MATCH",
+      "python": [
+        "memcpy",
+        "(",
+        "VAR1",
+        ",",
+        "VAR2",
+        ",",
+        "8",
+        ")",
+        "FUN1",
+        "(",
+        "VAR1",
+        ")",
+        "FUN1",
+        "(",
+        "VAR2",
+        ")"
+      ],
+      "javascript": [
+        "memcpy",
+        "(",
+        "VAR1",
+        ",",
+        "VAR2",
+        ",",
+        "8",
+        ")",
+        "FUN1",
+        "(",
+        "VAR1",
+        ")",
+        "FUN1",
+        "(",
+        "VAR2",
+        ")"
+      ]
+    },
+    "operators_and_numbers": {
+      "status": "MATCH",
+      "python": [
+        "if",
+        "(",
+        "VAR1",
+        "!=",
+        "NULL",
+        "&&",
+        "VAR2",
+        "<",
+        "80",
+        ")",
+        "VAR1",
+        "[",
+        "VAR2",
+        "++",
+        "]",
+        "=",
+        "250"
+      ],
+      "javascript": [
+        "if",
+        "(",
+        "VAR1",
+        "!=",
+        "NULL",
+        "&&",
+        "VAR2",
+        "<",
+        "80",
+        ")",
+        "VAR1",
+        "[",
+        "VAR2",
+        "++",
+        "]",
+        "=",
+        "250"
+      ]
+    },
+    "string_and_comment": {
+      "status": "MATCH",
+      "python": [
+        "FUN1",
+        "(",
+        "\"\"",
+        ")",
+        "return",
+        "1"
+      ],
+      "javascript": [
+        "FUN1",
+        "(",
+        "\"\"",
+        ")",
+        "return",
+        "1"
+      ]
+    },
+    "wide_string": {
+      "status": "MATCH",
+      "python": [
+        "FUN1",
+        "(",
+        "VAR1",
+        "\"\"",
+        ",",
+        "VAR2",
+        ")"
+      ],
+      "javascript": [
+        "FUN1",
+        "(",
+        "VAR1",
+        "\"\"",
+        ",",
+        "VAR2",
+        ")"
+      ]
+    },
+    "character_and_block_comment": {
+      "status": "MATCH",
+      "python": [
+        "char",
+        "VAR1",
+        "=",
+        "'",
+        "/",
+        "'",
+        "/",
+        "*",
+        "VAR2",
+        "*",
+        "/",
+        "return",
+        "VAR1"
+      ],
+      "javascript": [
+        "char",
+        "VAR1",
+        "=",
+        "'",
+        "/",
+        "'",
+        "/",
+        "*",
+        "VAR2",
+        "*",
+        "/",
+        "return",
+        "VAR1"
+      ]
+    },
+    "empty_after_cleanup": {
+      "status": "MATCH",
+      "python": [],
+      "javascript": []
+    },
+    "wildcard_api": {
+      "status": "MATCH",
+      "python": [
+        "Stage4ProbeRC6Stage4Probe",
+        "(",
+        "VAR1",
+        ")"
+      ],
+      "javascript": [
+        "Stage4ProbeRC6Stage4Probe",
+        "(",
+        "VAR1",
+        ")"
+      ]
+    }
+  },
+  "python_policy_checks": {
+    "renaming_label_bearing_identifiers_changes_nothing": true,
+    "numbers_80_and_250_preserved": true,
+    "recognized_memcpy_preserved": true,
+    "comment_and_punctuation_only_is_empty": true,
+    "wildcard_call_name_preserved": true
+  }
+}

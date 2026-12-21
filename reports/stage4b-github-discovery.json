@@ -1,0 +1,142 @@
+{
+  "status": "STAGE4B_DISCOVERY_PASS",
+  "verified_utc": "2026-11-26T02:31:06.076Z",
+  "distribution": "v2.3.0",
+  "executable_sha256": "69f1ad367f0404e6e193520b18821f49e7d6eb4a3dfad8288cc6b12ca826a3e4",
+  "transport": "stdio",
+  "read_only_flag": true,
+  "advertised_tools": [
+    "get_file_contents",
+    "get_repository_tree",
+    "list_branches"
+  ],
+  "schemas": {
+    "get_file_contents": {
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "type",
+                "name",
+                "path",
+                "size",
+                "sha",
+                "url",
+                "git_url",
+                "html_url",
+                "download_url"
+              ]
+            },
+            "description": "Subset of fields to return for each entry when the path is a directory. If omitted, all fields are returned. Ignored when the path is a single file. Use this to reduce response size when listing directories and you only need specific fields, e.g. just 'name' and 'type'."
+          },
+          "owner": {
+            "type": "string",
+            "description": "Repository owner (username or organization)",
+            "x-mcp-header": "owner"
+          },
+          "path": {
+            "type": "string",
+            "description": "Path to file/directory",
+            "default": "/"
+          },
+          "ref": {
+            "type": "string",
+            "description": "Accepts optional git refs such as `refs/tags/{tag}`, `refs/heads/{branch}` or `refs/pull/{pr_number}/head`"
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name",
+            "x-mcp-header": "repo"
+          },
+          "sha": {
+            "type": "string",
+            "description": "Accepts optional commit SHA. If specified, it will be used instead of ref"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      },
+      "outputSchema": null,
+      "readOnlyHint": true
+    },
+    "get_repository_tree": {
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner (username or organization)",
+            "x-mcp-header": "owner"
+          },
+          "path_filter": {
+            "type": "string",
+            "description": "Optional path prefix to filter the tree results (e.g., 'src/' to only show files in the src directory)"
+          },
+          "recursive": {
+            "type": "boolean",
+            "description": "Setting this parameter to true returns the objects or subtrees referenced by the tree. Default is false",
+            "default": false
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name",
+            "x-mcp-header": "repo"
+          },
+          "tree_sha": {
+            "type": "string",
+            "description": "The SHA1 value or ref (branch or tag) name of the tree. Defaults to the repository's default branch"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      },
+      "outputSchema": null,
+      "readOnlyHint": true
+    },
+    "list_branches": {
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "owner": {
+            "type": "string",
+            "description": "Repository owner",
+            "x-mcp-header": "owner"
+          },
+          "page": {
+            "type": "number",
+            "description": "Page number for pagination (min 1)",
+            "minimum": 1
+          },
+          "perPage": {
+            "type": "number",
+            "description": "Results per page for pagination (min 1, max 100)",
+            "minimum": 1,
+            "maximum": 100
+          },
+          "repo": {
+            "type": "string",
+            "description": "Repository name",
+            "x-mcp-header": "repo"
+          }
+        },
+        "required": [
+          "owner",
+          "repo"
+        ]
+      },
+      "outputSchema": null,
+      "readOnlyHint": true
+    }
+  },
+  "tool_calls": 0,
+  "repository_access_verified": false,
+  "test_dataset_opened": false
+}

@@ -1,0 +1,70 @@
+{
+  "files": {
+    "train.jsonl.gz": "109a91368a5bcc674e923d6ace3156027dc50a41310cbbf531d020e172fbff74",
+    "validation.jsonl.gz": "6eaa970959ae868dd1a01184dce1d7ada73f71f839d4403c469a219cec55eecd",
+    "vocab.json": "0485b64c6ff4a9b9e9def116d65c4dd6252e95cad7f5836a33fbc3633faa794b"
+  },
+  "max_tokens": 200,
+  "pad_id": 0,
+  "pos_weight_sqrt_n0_over_n1": 2.029853527600317,
+  "seed": 7,
+  "status": "READY_FOR_PARITY_AND_PILOT",
+  "train": {
+    "any_membership_category_nonexclusive": {
+      "API function call": 23327,
+      "Arithmetic expression": 5749,
+      "Array usage": 16401,
+      "Pointer usage": 82784
+    },
+    "before_encoded_check": 100614,
+    "cases": 10846,
+    "distinct_encoded_inputs": 74713,
+    "distinct_prefixes": 74751,
+    "families": 2401,
+    "fraction_of_final": 0.799997,
+    "label_0": 80964,
+    "label_1": 19650,
+    "representative_category": {
+      "API function call": 23327,
+      "Arithmetic expression": 5308,
+      "Array usage": 9934,
+      "Pointer usage": 62045
+    },
+    "rows": 100614,
+    "source_paths": 13439,
+    "token_count": 13226683,
+    "truncated_rows": 37277,
+    "unknown_token_count": 257,
+    "unknown_token_fraction": 1.94304195541694e-05
+  },
+  "unk_id": 1,
+  "validation_data": {
+    "any_membership_category_nonexclusive": {
+      "API function call": 2755,
+      "Arithmetic expression": 396,
+      "Array usage": 2041,
+      "Pointer usage": 10802
+    },
+    "before_encoded_check": 12577,
+    "cases": 1415,
+    "distinct_encoded_inputs": 9233,
+    "distinct_prefixes": 9233,
+    "families": 299,
+    "fraction_of_final": 0.100002,
+    "label_0": 10121,
+    "label_1": 2456,
+    "representative_category": {
+      "API function call": 2755,
+      "Arithmetic expression": 362,
+      "Array usage": 1181,
+      "Pointer usage": 8279
+    },
+    "rows": 12577,
+    "source_paths": 1760,
+    "token_count": 1655827,
+    "truncated_rows": 4673,
+    "unknown_token_count": 745,
+    "unknown_token_fraction": 0.00044992623021607934
+  },
+  "vocabulary_size": 689
+}

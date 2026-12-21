@@ -1,0 +1,11 @@
+{
+  "github": true,
+  "commit": "06341085e889e5bcffaf56418256c1f9f1f26fec",
+  "githubAnalysisPosts": 2,
+  "successfulGitHubReviews": 1,
+  "expiredRequests": 1,
+  "unenrolledRejected": true,
+  "expiryElapsedMs": 902600,
+  "realGitHubDisconnect": true,
+  "localAfterDisconnect": true
+}

@@ -1,0 +1,60 @@
+{
+  "ambiguous_case": "exclude sequences with any membership in a case with contradictory CVE metadata",
+  "bridge_rule": "before split: quarantine multi-family full groups, then all remaining members of multi-family visible prefixes",
+  "case_keys": "verbatim keys from hashed candidate_case_paths.csv; numeric is not an origin label",
+  "cve_filename_pattern": "(?<![A-Za-z0-9])CVE[-_](\\d{4})[-_](\\d{4,})(?![A-Za-z0-9])",
+  "encoded_schema": "variable-length ids, target only; right pad with 0 when batching; actual tokens never use 0",
+  "encoding_overlap_policy": "keep Train intact. Quarantine Validation matching Train, then Test matching retained Train or Validation. No reallocation or vocabulary refit.",
+  "full_conflict": "exclude every member; other full groups use frozen representative",
+  "hard_family_evidence": [
+    "same released case key",
+    "same explicit CVE identifier",
+    "same specific Juliet-style scenario stem (conservative template guard)",
+    "optional documented, pre-existing case-pair CSV"
+  ],
+  "hard_links_exclude": [
+    "shared normalized text alone",
+    "generic basename",
+    "CWE alone",
+    "category",
+    "label"
+  ],
+  "input_sha256": {
+    "stage4_normalization_report.json": "cc2b23c844abcb05ea256665e3f481ad236d5782664aaeae2a46f6c3478096f3",
+    "stage4_normalized.jsonl.gz": "7fe40b04b6ae07044ba727a397ceeb7f66d8b28d529b52c35326e5e0815a39b4",
+    "stage5_case_link_audit/candidate_case_paths.csv": "b8d6af3b8e04c2df322523b62aff3f4b25a1eda526650252d108b1c61dbf1978",
+    "stage5_case_link_audit/report.json": "7be0dbad3ee2e9edc5943597c855848ba640146d0d759867d2b2626ba81a163c",
+    "stage5_component_trace.json": "1167ae9bd124cb3eb69390717b921ead6b1b90048eba6b4a50d8110458f93391",
+    "stage5_exact_audit/members.sqlite": "8c8a2eefdb0a355354a03d41980ff2f5e4719be72891cbdc2fea11e8cc94493c",
+    "stage5_exact_audit/report.json": "31792c2f6c315f440fe468f8fe554f3da781dfe050c54e170683558312e49fc2",
+    "stage5_exact_decisions/decisions.jsonl": "e0e3e57ceb4792df11c16603dace3de2a21e97265918e99e475ca43846c5d91d",
+    "stage5_exact_decisions/report.json": "b61923a307691a6f68a4d51de2b6bb256c3df4a62bf31623a007e48f46aebe5f",
+    "stage5_prefix200_audit/prefix_members.sqlite": "e0a38b4811e1aac1cd72cfc578c67d93a10e1b668b71cfb2e4edb187b4a2afda",
+    "stage5_prefix200_audit/report.json": "6a3ae62413c55412779cd7bb0257dc150acc51ab5721862a20266131b6c34918"
+  },
+  "juliet_filename_fullmatch": "(CWE[0-9]+_[A-Za-z0-9_]+?__[A-Za-z0-9_]+)_[0-9]{2}[a-z]?(?:_(?:bad|good(?:G2B|B2G)?)[0-9]*)?\\.(?:c|cc|cpp|cxx|h|hh|hpp|hxx)",
+  "max_tokens": 200,
+  "maximum_absolute_split_fraction_error": 0.02,
+  "min_train_frequency": 3,
+  "near_audit": "distinct visible prefixes of equal length >=20, exactly one substitution anywhere; match a common half, verify the other half; skip mixed-split buckets above 64 distinct prefixes; descriptive only",
+  "normalization_upstream_report": "stage4_normalization_report.json",
+  "optional_case_link_file": null,
+  "pad_id": 0,
+  "platform": "Windows-11-10.0.26300-SP0",
+  "protocol": "SeVC-prep-1.1",
+  "provenance": "manifest group_id joins immutable members.sqlite, then category/block_1based joins normalized source; representative and all memberships preserved",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "ratios": {
+    "test": 0.1,
+    "train": 0.8,
+    "validation": 0.1
+  },
+  "seed": 7,
+  "split_allocator": "whole families; largest first, weighted squared deviation in size/class totals; stable SHA-256 seed tie breaks; deterministic local moves",
+  "sqlite": "3.49.1",
+  "test_policy": "data custodian may stratify on aggregate pre-split labels and report class counts; no predictions, model selection or test-based retry",
+  "test_seal": "separate directory, no development loader; read-only guard and hashes, not encryption",
+  "unk_id": 1,
+  "vocabulary_order": "frequency descending, then Unicode token ascending",
+  "within_family_prefix": "retain distinct full sequences, including mixed labels; never majority vote"
+}

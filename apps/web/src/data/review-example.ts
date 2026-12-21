@@ -1,0 +1,1 @@
+export const example = "int read_first(const int *data, unsigned count) {\n    int local[2] = {0,0};\n    int zero = 0;\n    memcpy(local, \u0026zero, sizeof(zero));\n    if (count \u003e 0 \u0026\u0026 data != NULL) {\n        local[0] = *data;\n    }\n    return local[0] + 1;\n}";

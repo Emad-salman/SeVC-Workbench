@@ -1,0 +1,14 @@
+{
+  "status": "COMPLETED",
+  "finished_utc": "2026-11-22T13:22:18.515501+00:00",
+  "epochs": 12,
+  "stop_reason": "12_epoch_limit",
+  "total_epoch_compute_seconds": 537.3107858999865,
+  "best_epoch": 10,
+  "threshold": 0.65,
+  "validation_f1": 0.8804483188044832,
+  "best_checkpoint_sha256": "b7c94816b510e66658414147450732e15c36e4f6c67750f915bb898c0c4992a5",
+  "config_sha256": "76e4569d9add59af434d767d66faf795e5805a69605eca78940013e65787dca2",
+  "history_sha256": "fdaf53f64c229dae4b3e9b409289737305e26989db54d7bfc1f6d18201460d0e",
+  "test_evaluated": false
+}
