@@ -2,11 +2,23 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "SeVC Workbench - Run Only (No Training)",
+            "name": "SeVC Workbench - Run Only",
             "type": "node-terminal",
             "request": "launch",
-            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\Start-SeVC.ps1\" -Mode Local",
+            "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File \".\\Start-Review.ps1\" -Mode ${input:sevcMode}",
             "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "sevcMode",
+            "type": "pickString",
+            "description": "Choose SeVC Workbench mode",
+            "options": [
+                "Local",
+                "GitHub"
+            ],
+            "default": "Local"
         }
     ]
 }
